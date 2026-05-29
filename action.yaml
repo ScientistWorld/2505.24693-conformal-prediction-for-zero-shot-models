@@ -2,4 +2,4 @@ action: submit
 gpus: 1
 test: false
 milestone: none
-notes: "Run the Conf-OT EuroSAT reproduction end-to-end: CLIP logits, OT adaptation, conformal evaluation, and score validation."
+notes: "Retry Conf-OT EuroSAT after fixing package imports; expected to run CLIP inference, OT adaptation, evaluation, and score comparison."

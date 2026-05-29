@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-05-29 02:47] - core_claim_plus
+- Final verification found no critical issues and kept the milestone at `core_claim_plus`.
+- Confirmed URL portability, method/eval separation, scoring structure, and method-agnostic documentation.
+- `python validate.py --compare` passes; local direct evaluation requires the packaged environment because the login-node Python lacks `numpy`.
+
 ### [2026-05-29 02:21] - core_claim_plus
 - Continuation audit verified that `method/` implements the paper's Conf-OT optimal-transport/Sinkhorn adaptation over CLIP logits, not a surrogate model.
 - Evaluation is method-independent: `eval/` reads saved artifacts and computes split-conformal LAC, APS, and RAPS metrics without importing from `method/`.

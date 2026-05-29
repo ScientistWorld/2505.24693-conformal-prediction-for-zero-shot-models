@@ -141,12 +141,32 @@ regularization settings follow the paper: `k_reg=1` and `lambda=0.001`.
 
 </details>
 
+### Iteration 3: gpt-5.5
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 8m | **GPU**: 0.0h
+- **Jobs**: 4 total (3 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-05-29 02:21] - core_claim_plus
+- Continuation audit verified that `method/` implements the paper's Conf-OT optimal-transport/Sinkhorn adaptation over CLIP logits, not a surrogate model.
+- Evaluation is method-independent: `eval/` reads saved artifacts and computes split-conformal LAC, APS, and RAPS metrics without importing from `method/`.
+- `python validate.py --compare` passes, and the scored ViT-B/16 and ViT-B/32 artifacts support the core claim on two settings, so the milestone is restored to `core_claim_plus`.
+
+### [2026-05-29 02:17] - core_claim_plus
+- Conf-OT is implemented as the paper's optimal-transport/Sinkhorn adaptation over zero-shot CLIP logits, followed by split conformal prediction.
+- The EuroSAT CLIP ViT-B/16 experiment supports the core claim: Conf-OT preserves marginal coverage while reducing LAC set size from 3.82 to 3.09 and improving top-1 accuracy from 49.69 to 59.36.
+- An additional CLIP ViT-B/32 backbone setting also supports the claim, with LAC set size reduced from 4.96 to 3.48 while coverage remains near the 0.90 target.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Completed at milestone `core_claim_plus`.

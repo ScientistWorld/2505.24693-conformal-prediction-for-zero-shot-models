@@ -15,4 +15,4 @@
 - An additional CLIP ViT-B/32 backbone setting also supports the claim, with LAC set size reduced from 4.96 to 3.48 while coverage remains near the 0.90 target.
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus`: the reusable environment includes method, baseline, evaluation, download, reproduction, scoring, and documentation files, and `python validate.py --compare` passes.
+- Completed at milestone `core_claim_plus`.

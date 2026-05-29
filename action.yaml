@@ -5,4 +5,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Reproduced the Conf-OT core claim on EuroSAT with CLIP ViT-B/16 and an additional ViT-B/32 backbone; packaged method, baseline, evaluation, scoring, and scripts. validate.py --compare passes."
+notes: "Continuation audit verified the Conf-OT implementation, method-independent evaluation, real scored artifacts, and packaging. Restored milestone to core_claim_plus; validate.py --compare passes."

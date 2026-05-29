@@ -2,6 +2,9 @@
 
 ## What Works
 
+- Continuation audit on 2026-05-29 verified the reproduction integrity: the
+  method code contains the paper's Conf-OT Sinkhorn scaling computation, and the
+  evaluation code is separate from `method/` and scores saved artifacts.
 - Paper analysis identified the core claim: Conf-OT should reduce conformal set
   size and class-conditional coverage gap for zero-shot CLIP while preserving
   target coverage.

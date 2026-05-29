@@ -71,6 +71,7 @@ def evaluate_one(
 
     return {
         "coverage": float(covered.mean()),
+        "coverage_error": abs(float(covered.mean()) - (1.0 - alpha)),
         "size": float(sets.sum(axis=1).mean()),
         "ccv": float(100.0 * max(class_gaps)) if class_gaps else 0.0,
     }
@@ -131,6 +132,7 @@ def evaluate_method(
             )
             prefix = metric_prefix(alpha)
             metrics[f"{prefix}_coverage"] = alpha_metrics["coverage"]
+            metrics[f"{prefix}_coverage_error"] = alpha_metrics["coverage_error"]
             metrics[f"{prefix}_size"] = alpha_metrics["size"]
             metrics[f"{prefix}_ccv"] = alpha_metrics["ccv"]
         seed_metrics.append(metrics)
@@ -226,8 +228,14 @@ def parse_args() -> argparse.Namespace:
 
 def main() -> None:
     args = parse_args()
-    inputs = args.input or ["checkpoints/eurosat_outputs.npz"]
-    experiment_names = args.experiment_name or ["eurosat_clip"]
+    inputs = args.input or [
+        "checkpoints/clip_vit_b16_eurosat_outputs.npz",
+        "checkpoints/clip_vit_b32_eurosat_outputs.npz",
+    ]
+    experiment_names = args.experiment_name or [
+        "eurosat_clip",
+        "eurosat_clip_vit_b32",
+    ]
     if len(inputs) != len(experiment_names):
         raise ValueError(
             "The number of --input values must match the number of "

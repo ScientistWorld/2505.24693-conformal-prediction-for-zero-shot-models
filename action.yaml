@@ -1,5 +1,5 @@
-action: submit
+action: done
 gpus: 0
-test: true
+test: false
 milestone: core_claim_plus
-notes: "CPU validation job to regenerate scores with coverage-error metrics and verify the generic artifact evaluator."
+notes: "Final verification passed after fixing evaluator defaults, method-agnostic experiment docs, and stale coverage-error scores."

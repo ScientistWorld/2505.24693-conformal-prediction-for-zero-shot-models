@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: pending
-gpus: 1
-test: false
+action: submit
+gpus: 0
+test: true
 milestone: core_claim
-notes: ""
+notes: "CPU validation job: regenerate the named CLIP ViT-B/32 Conf-OT artifact from existing logits, evaluate both ViT-B/16 and ViT-B/32 EuroSAT experiments, and run validate.py --compare. If this passes, the audit supports restoring core_claim_plus."

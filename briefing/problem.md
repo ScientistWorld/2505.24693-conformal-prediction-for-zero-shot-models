@@ -1,17 +1,17 @@
 # Problem Definition
 
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
+Zero-shot image classifiers are useful because they can be applied to a new
+dataset without target-domain training. The problem is to attach reliable
+prediction sets to such classifiers: for each test image, output a set of
+candidate labels that contains the true label with probability at least
+`1 - alpha`, while keeping the set as small as possible.
 
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
+This environment focuses on EuroSAT satellite image classification. The label
+space has 10 land-use classes, and the classifier is evaluated without training
+on EuroSAT images. A method receives fixed zero-shot logits for calibration and
+query examples, labels for the calibration split only, and a target
+miscoverage level.
 
-## Research Question
-
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
-
-## Why It Matters
-
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
-
-## Success Criteria
-
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+Evaluation checks both usefulness and validity. Smaller sets and higher top-1
+accuracy are beneficial only if marginal and class-conditional coverage remain
+close to the requested confidence level.

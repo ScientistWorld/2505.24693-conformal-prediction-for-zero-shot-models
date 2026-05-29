@@ -1,20 +1,28 @@
 #!/bin/bash
-# Run a baseline method from the paper.
-#
-# Baselines are simple reference methods the paper compares against. 
-# Implement this only if applicable, i.e. the paper has baselines.
-# You do not need to implement all baselines to begin — 
-# just enough to validate that the evaluation pipeline works 
-# and provide a reference point. You can decide to expand more baselines later.
-# Each baseline must be actually run and scored through evaluate.sh
-# so the numbers are verified, not self-reported.
-# You can decide what this baseline script should do yourself.
-#
-# Usage:
-#   bash scripts/baseline.sh <name>
+set -euo pipefail
 
-set -e
+cd "$(dirname "$0")/.."
 
-cd /home/user
+MAX_IMAGES_ARGS=()
+if [ -n "${MAX_IMAGES:-}" ]; then
+    MAX_IMAGES_ARGS=(--max-images "$MAX_IMAGES")
+fi
 
-# TODO: run baseline
+LIMIT_PER_CLASS="${LIMIT_PER_CLASS:-810}"
+BATCH_SIZE="${BATCH_SIZE:-128}"
+SEEDS=(${CONFOT_SEEDS:-0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19})
+
+python method/compute_clip_logits.py \
+    --model-dir data/downloads/clip-vit-base-patch32 \
+    --eurosat-dir data/downloads/eurosat \
+    --output checkpoints/eurosat_clip_logits.npz \
+    --batch-size "$BATCH_SIZE" \
+    --limit-per-class "$LIMIT_PER_CLASS" \
+    "${MAX_IMAGES_ARGS[@]}"
+
+python baseline/zero_shot.py \
+    --logits checkpoints/eurosat_clip_logits.npz \
+    --output checkpoints/eurosat_baseline_outputs.npz \
+    --seeds "${SEEDS[@]}"
+
+bash scripts/evaluate.sh checkpoints/eurosat_baseline_outputs.npz scoring/scores.json

@@ -1,14 +1,30 @@
 #!/bin/bash
-# Run the paper's proposed method.
-#
-# This script trains/runs the paper's method using code in method/.
-#
-# Usage:
-#   bash scripts/method.sh
+set -euo pipefail
 
-set -e
+cd "$(dirname "$0")/.."
 
-cd /home/user
+MAX_IMAGES_ARGS=()
+if [ -n "${MAX_IMAGES:-}" ]; then
+    MAX_IMAGES_ARGS=(--max-images "$MAX_IMAGES")
+fi
 
-# TODO: run the paper's method
-# TODO: call scripts/evaluate.sh to score
+LIMIT_PER_CLASS="${LIMIT_PER_CLASS:-810}"
+BATCH_SIZE="${BATCH_SIZE:-128}"
+SEEDS=(${CONFOT_SEEDS:-0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19})
+
+python method/compute_clip_logits.py \
+    --model-dir data/downloads/clip-vit-base-patch32 \
+    --eurosat-dir data/downloads/eurosat \
+    --output checkpoints/eurosat_clip_logits.npz \
+    --batch-size "$BATCH_SIZE" \
+    --limit-per-class "$LIMIT_PER_CLASS" \
+    "${MAX_IMAGES_ARGS[@]}"
+
+python method/run_conf_ot.py \
+    --logits checkpoints/eurosat_clip_logits.npz \
+    --output checkpoints/eurosat_outputs.npz \
+    --seeds "${SEEDS[@]}" \
+    --tau 1.0 \
+    --iterations 3
+
+bash scripts/evaluate.sh checkpoints/eurosat_outputs.npz scoring/scores.json

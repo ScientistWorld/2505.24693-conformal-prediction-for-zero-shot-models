@@ -16,4 +16,13 @@
 
 set -e
 
-# uv pip install --system <packages>
+if ! command -v uv >/dev/null 2>&1; then
+    python -m pip install uv
+fi
+
+uv pip install --system \
+    torch==2.3.1 \
+    transformers==4.41.2 \
+    pillow==10.4.0 \
+    numpy==1.26.4 \
+    tqdm==4.66.4

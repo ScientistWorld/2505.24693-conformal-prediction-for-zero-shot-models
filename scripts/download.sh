@@ -1,30 +1,33 @@
 #!/bin/bash
-# Download all data and models needed for this environment.
-#
-# Run on a node with internet access BEFORE building the container
-# or submitting compute jobs.
-#
-# This script should be idempotent — safe to run multiple times.
-# It should skip files that already exist.
-#
-# Update the storage estimate below as you add downloads.
-#
-# Estimated total download size: TODO GB
-# Estimated disk usage after extraction: TODO GB
-#
-# During reproduction, prefer downloading to shared directories
-# (shared/datasets/, shared/models/) so other papers can reuse them.
-# You do not need to run this script during reproduction — it exists
-# for future portability. Write it to download to workspace-local
-# paths (data/, checkpoints/) instead of the shared directories
-# so a future user with just the workspace can run this script and get everything they need.
+# Downloads required data/model assets.
+# Estimated download: ~0.68 GB. Estimated disk after EuroSAT extraction: ~0.85 GB.
 
-set -e
+set -euo pipefail
 
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."
 
-# TODO: implement downloads
-# Examples:
-#   wget -nc https://example.com/dataset.tar.gz -P data/
-#   python -c "from huggingface_hub import snapshot_download; snapshot_download('model/name', local_dir='checkpoints/')"
-#   huggingface-cli download Qwen/Qwen3-1.7B --local-dir /checkpoints/Qwen3-1.7B
+MODEL_DIR="data/downloads/clip-vit-base-patch32"
+EUROSAT_DIR="data/downloads/eurosat"
+mkdir -p "$MODEL_DIR" "$EUROSAT_DIR"
+
+HF_BASE="https://huggingface.co/openai/clip-vit-base-patch32/resolve/main"
+for file in \
+    config.json \
+    preprocessor_config.json \
+    tokenizer_config.json \
+    vocab.json \
+    merges.txt \
+    special_tokens_map.json \
+    pytorch_model.bin
+do
+    if [ ! -s "$MODEL_DIR/$file" ]; then
+        wget -O "$MODEL_DIR/$file" "$HF_BASE/$file"
+    fi
+done
+
+if [ ! -s "$EUROSAT_DIR/EuroSAT.zip" ]; then
+    wget --no-check-certificate -O "$EUROSAT_DIR/EuroSAT.zip" \
+        "https://madm.dfki.de/files/sentinel/EuroSAT.zip"
+fi
+
+echo "Downloads are ready under data/downloads/."

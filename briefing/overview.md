@@ -1,14 +1,14 @@
 # Overview
 
-- **Paper ID:** <!-- e.g. 1706.03762 -->
-- **Title:** <!-- e.g. Attention Is All You Need -->
-- **Domain:** <!-- e.g. Computer Vision / Object Detection -->
-- **TL;DR:** <!-- One sentence: what this paper does and why it matters -->
+The paper studies conformal prediction for zero-shot vision-language models.
+Its central observation is that vanilla CLIP probabilities can be poorly
+calibrated on a new target domain, producing unnecessarily large conformal
+prediction sets. Conf-OT uses calibration-label class marginals and optimal
+transport scaling over calibration plus query logits to adapt the zero-shot
+probabilities without training the model.
 
-## Short Summary
-
-<!-- 3-5 sentences covering the problem, approach, and main findings -->
-
-## Key Results
-
-<!-- 2-3 bullet points: main findings or numbers in bullet points -->
+This workspace reproduces the EuroSAT experiment with CLIP ViT-B/32 as a
+resource-scaled substitute for the paper's ViT-B/16 setting. It compares the
+unadapted zero-shot probabilities against Conf-OT under LAC, APS, and RAPS
+conformal scores, measuring top-1 accuracy, coverage, set size, and
+class-conditional coverage gap.

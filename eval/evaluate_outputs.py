@@ -14,6 +14,10 @@ from eval.conformal import conformal_quantile, prediction_sets, true_label_score
 
 SCORES = ("lac", "aps", "raps")
 ALPHAS = (0.10, 0.05)
+KNOWN_METHOD_NAMES = {
+    "zero_shot_probs": "clip_zero_shot",
+    "conf_ot_probs": "conf_ot",
+}
 
 
 def metric_prefix(alpha: float) -> str:
@@ -43,6 +47,7 @@ def evaluate_one(
 
     return {
         "coverage": float(covered.mean()),
+        "coverage_error": abs(float(covered.mean()) - (1.0 - alpha)),
         "size": float(sets.sum(axis=1).mean()),
         "ccv": float(100.0 * max(class_gaps)) if class_gaps else 0.0,
     }
@@ -80,10 +85,44 @@ def evaluate_method(
             )
             prefix = metric_prefix(alpha)
             metrics[f"{prefix}_coverage"] = alpha_metrics["coverage"]
+            metrics[f"{prefix}_coverage_error"] = alpha_metrics["coverage_error"]
             metrics[f"{prefix}_size"] = alpha_metrics["size"]
             metrics[f"{prefix}_ccv"] = alpha_metrics["ccv"]
         seed_metrics.append(metrics)
     return average_dicts(seed_metrics)
+
+
+def method_name_from_key(key: str) -> str:
+    return KNOWN_METHOD_NAMES.get(key, key.removesuffix("_probs"))
+
+
+def normalize_probs_by_seed(
+    probs: np.ndarray,
+    n_seeds: int,
+    n_examples: int,
+) -> np.ndarray:
+    probs = np.asarray(probs, dtype=np.float32)
+    if probs.ndim == 2:
+        if probs.shape[0] != n_examples:
+            raise ValueError(
+                f"2D probability array has {probs.shape[0]} examples, expected {n_examples}"
+            )
+        return np.repeat(probs[None, :, :], n_seeds, axis=0)
+    if probs.ndim == 3:
+        if probs.shape[0] != n_seeds or probs.shape[1] != n_examples:
+            raise ValueError(
+                "3D probability array must have shape "
+                f"({n_seeds}, {n_examples}, n_classes), got {probs.shape}"
+            )
+        return probs
+    raise ValueError(f"Probability arrays must be 2D or 3D, got shape {probs.shape}")
+
+
+def probability_keys(artifact: np.lib.npyio.NpzFile) -> list[str]:
+    keys = [key for key in artifact.files if key.endswith("_probs")]
+    if not keys:
+        raise ValueError("Artifact contains no '*_probs' arrays to score")
+    return sorted(keys, key=lambda key: (key not in KNOWN_METHOD_NAMES, key))
 
 
 def parse_args() -> argparse.Namespace:
@@ -109,18 +148,18 @@ def evaluate_artifact(input_path: str) -> dict[str, dict[str, float]]:
     labels = artifact["labels"].astype(np.int64)
     calibration_indices = artifact["calibration_indices"].astype(np.int64)
     test_indices = artifact["test_indices"].astype(np.int64)
-    zero_probs = artifact["zero_shot_probs"].astype(np.float32)
-    conf_ot_probs = artifact["conf_ot_probs"].astype(np.float32)
-
-    zero_probs_by_seed = np.repeat(zero_probs[None, :, :], calibration_indices.shape[0], axis=0)
     results: dict[str, dict[str, float]] = {}
-    for score_name in SCORES:
-        results[f"clip_zero_shot_{score_name}"] = evaluate_method(
-            zero_probs_by_seed, labels, calibration_indices, test_indices, score_name
+    for key in probability_keys(artifact):
+        method_base = method_name_from_key(key)
+        probs_by_seed = normalize_probs_by_seed(
+            artifact[key],
+            calibration_indices.shape[0],
+            labels.shape[0],
         )
-        results[f"conf_ot_{score_name}"] = evaluate_method(
-            conf_ot_probs, labels, calibration_indices, test_indices, score_name
-        )
+        for score_name in SCORES:
+            results[f"{method_base}_{score_name}"] = evaluate_method(
+                probs_by_seed, labels, calibration_indices, test_indices, score_name
+            )
     return results
 
 

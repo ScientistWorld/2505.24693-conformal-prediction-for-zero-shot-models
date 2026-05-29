@@ -3,8 +3,6 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-bash scripts/download.sh
-
 MODEL_DIR=data/downloads/clip-vit-base-patch32 \
 MODEL_TAG=clip_vit_b32 \
 EXPERIMENT_NAME=eurosat_clip_vit_b32 \

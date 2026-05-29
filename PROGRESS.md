@@ -10,6 +10,9 @@
 - Implemented CLIP logit extraction, Conf-OT Sinkhorn scaling, zero-shot
   baseline artifact generation, and split-conformal evaluation for LAC, APS,
   and RAPS.
+- `scripts/reproduce.sh` is the end-to-end reproduction entry point. It
+  runs both scored backbones from downloaded assets, evaluates artifacts, and
+  validates the scoring package.
 
 ## Results Achieved
 
@@ -49,8 +52,9 @@ For ViT-B/32, Conf-OT improved top-1 accuracy from 40.52 to 47.50. At
 
 ## What Remains
 
-- Reaching higher milestones would require reproducing more of the paper's
-  multi-dataset benchmark table and runtime comparisons.
+- Reaching `secondary_claims` or higher would require reproducing more of the
+  paper's multi-dataset benchmark table and runtime comparisons against TIM and
+  TransCLIP.
 - The exact EuroSAT benchmark split used by the paper is not released here, so
   exact numerical matching would require access to that split or the authors'
   code/data packaging.

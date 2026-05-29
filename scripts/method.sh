@@ -12,7 +12,7 @@ LIMIT_PER_CLASS="${LIMIT_PER_CLASS:-810}"
 BATCH_SIZE="${BATCH_SIZE:-128}"
 SEEDS=(${CONFOT_SEEDS:-0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19})
 
-python method/compute_clip_logits.py \
+python -m method.compute_clip_logits \
     --model-dir data/downloads/clip-vit-base-patch32 \
     --eurosat-dir data/downloads/eurosat \
     --output checkpoints/eurosat_clip_logits.npz \
@@ -20,7 +20,7 @@ python method/compute_clip_logits.py \
     --limit-per-class "$LIMIT_PER_CLASS" \
     "${MAX_IMAGES_ARGS[@]}"
 
-python method/run_conf_ot.py \
+python -m method.run_conf_ot \
     --logits checkpoints/eurosat_clip_logits.npz \
     --output checkpoints/eurosat_outputs.npz \
     --seeds "${SEEDS[@]}" \

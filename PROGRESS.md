@@ -13,8 +13,9 @@
 
 ## Results Achieved
 
-No compute-node results yet. The next job will run CLIP inference on the
-EuroSAT subset, produce Conf-OT outputs, and write `scoring/scores.json`.
+No successful compute-node results yet. The first job reached the container and
+dependency setup, but failed before inference because direct script execution
+did not put the workspace root on Python's import path.
 
 ## Deviations From Paper
 
@@ -28,7 +29,7 @@ EuroSAT subset, produce Conf-OT outputs, and write `scoring/scores.json`.
 
 ## What Remains
 
-- Run the submitted GPU job.
+- Run the resubmitted GPU job with module-based script entry points.
 - Compare Conf-OT against the zero-shot baseline in `scoring/scores.json`.
 - Update `MILESTONES.md` after the job result justifies a higher milestone.
 
@@ -36,3 +37,6 @@ EuroSAT subset, produce Conf-OT outputs, and write `scoring/scores.json`.
 
 - The EuroSAT host required `wget --no-check-certificate`; the URL was verified
   with an HTTP 200 response before adding it to `scripts/download.sh`.
+- Job `83ac9440-2d3` failed with `ModuleNotFoundError: No module named 'data'`.
+  The scripts now call modules with `python -m ...` from `/home/user`, and the
+  package directories include tracked `__init__.py` files.

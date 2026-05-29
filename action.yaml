@@ -1,5 +1,3 @@
-action: submit
-gpus: 1
-test: false
-milestone: core_claim
-notes: "Run the CLIP ViT-B/16 EuroSAT follow-up using the same Conf-OT pipeline for a closer reproduction of the paper's reported backbone."
+action: done
+milestone: core_claim_plus
+notes: "Core Conf-OT claim reproduced on EuroSAT with CLIP ViT-B/32 and the paper-reported ViT-B/16 backbone; environment, evaluator, scores, and documentation are packaged."

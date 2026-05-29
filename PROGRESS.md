@@ -17,13 +17,21 @@ Job `94ea3295-591` ran end-to-end with CLIP ViT-B/32 on the 8,100-image EuroSAT
 subset. Conf-OT preserved nominal coverage while improving top-1 accuracy from
 40.52 to 47.50. At `alpha=0.10`, LAC set size dropped from 4.96 to 3.48 and
 class-conditional coverage gap dropped from 51.10 to 14.46 percentage points.
-APS and RAPS show the same pattern.
+
+Job `dbacfa4c-f84` repeated the experiment with CLIP ViT-B/16, matching the
+paper's reported EuroSAT backbone. Conf-OT improved top-1 accuracy from 49.69
+to 59.36. For the primary LAC score at `alpha=0.10`, coverage stayed at the
+target level, set size dropped from 3.82 to 3.09, and class-conditional coverage
+gap dropped from 19.22 to 10.14 points. At `alpha=0.05`, LAC set size dropped
+from 4.56 to 4.29 and class-conditional coverage gap dropped from 12.94 to 5.85.
+APS and RAPS preserve coverage and reduce set size, with smaller or mixed gains
+on class-conditional coverage gap.
 
 ## Deviations From Paper
 
 - The first successful run used `openai/clip-vit-base-patch32` to reduce setup
-  risk. The next submitted run uses `openai/clip-vit-base-patch16`, matching
-  the paper's reported backbone for the EuroSAT reference values.
+  risk. The final scored run uses `openai/clip-vit-base-patch16`, matching the
+  paper's reported backbone for the EuroSAT reference values.
 - The public EuroSAT RGB archive does not include the exact benchmark split
   used by the paper. This environment constructs a deterministic stratified
   8,100-image subset to match the paper's test-set size, then uses the paper's
@@ -31,8 +39,11 @@ APS and RAPS show the same pattern.
 
 ## What Remains
 
-- Run the submitted ViT-B/16 job for a closer numerical reproduction.
-- Inspect whether the ViT-B/16 run strengthens the already observed core claim.
+- Reaching higher milestones would require reproducing more of the paper's
+  multi-dataset benchmark table and runtime comparisons.
+- The exact EuroSAT benchmark split used by the paper is not released here, so
+  exact numerical matching would require access to that split or the authors'
+  code/data packaging.
 
 ## Issues Encountered
 

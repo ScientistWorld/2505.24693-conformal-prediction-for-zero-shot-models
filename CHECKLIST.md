@@ -7,4 +7,4 @@
 - [x] Package download, method, baseline, evaluation, and reproduction scripts.
 - [x] Run the GPU job end-to-end.
 - [x] Inspect reproduced scores and update milestone above `none` if supported.
-- [ ] Run CLIP ViT-B/16 follow-up for closer paper-scale reproduction.
+- [x] Run CLIP ViT-B/16 follow-up for closer paper-scale reproduction.

@@ -27,11 +27,21 @@ from 4.56 to 4.29 and class-conditional coverage gap dropped from 12.94 to 5.85.
 APS and RAPS preserve coverage and reduce set size, with smaller or mixed gains
 on class-conditional coverage gap.
 
+Job `4cd36e05-8ad` restored the additional CLIP ViT-B/32 setting as a scored
+experiment. It regenerated the named artifact from the existing logits,
+evaluated ViT-B/16 and ViT-B/32 together, and passed `validate.py --compare`.
+For ViT-B/32, Conf-OT improved top-1 accuracy from 40.52 to 47.50. At
+`alpha=0.10`, LAC set size dropped from 4.96 to 3.48 while coverage stayed near
+0.90; APS set size dropped from 5.48 to 4.40, and RAPS set size dropped from
+5.45 to 4.37.
+
 ## Deviations From Paper
 
 - The first successful run used `openai/clip-vit-base-patch32` to reduce setup
-  risk. The final scored run uses `openai/clip-vit-base-patch16`, matching the
-  paper's reported backbone for the EuroSAT reference values.
+  risk. That run is now retained as the additional `eurosat_clip_vit_b32`
+  scored setting. The main scored run uses `openai/clip-vit-base-patch16`,
+  matching the paper's reported backbone for the primary EuroSAT reference
+  values.
 - The public EuroSAT RGB archive does not include the exact benchmark split
   used by the paper. This environment constructs a deterministic stratified
   8,100-image subset to match the paper's test-set size, then uses the paper's

@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 
-cd /home/user
+cd "$(dirname "$0")/.."
 
 bash scripts/evaluate_train.sh
 bash scripts/evaluate_test.sh

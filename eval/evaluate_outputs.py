@@ -88,15 +88,24 @@ def evaluate_method(
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--input", default="checkpoints/eurosat_outputs.npz")
+    parser.add_argument(
+        "--input",
+        action="append",
+        default=None,
+        help="Method artifact to evaluate. May be passed more than once.",
+    )
     parser.add_argument("--output", default="scoring/scores.json")
-    parser.add_argument("--experiment-name", default="eurosat_clip")
+    parser.add_argument(
+        "--experiment-name",
+        action="append",
+        default=None,
+        help="Experiment name matching each --input. May be passed more than once.",
+    )
     return parser.parse_args()
 
 
-def main() -> None:
-    args = parse_args()
-    artifact = np.load(args.input, allow_pickle=True)
+def evaluate_artifact(input_path: str) -> dict[str, dict[str, float]]:
+    artifact = np.load(input_path, allow_pickle=True)
     labels = artifact["labels"].astype(np.int64)
     calibration_indices = artifact["calibration_indices"].astype(np.int64)
     test_indices = artifact["test_indices"].astype(np.int64)
@@ -112,10 +121,26 @@ def main() -> None:
         results[f"conf_ot_{score_name}"] = evaluate_method(
             conf_ot_probs, labels, calibration_indices, test_indices, score_name
         )
+    return results
+
+
+def main() -> None:
+    args = parse_args()
+    inputs = args.input or ["checkpoints/eurosat_outputs.npz"]
+    experiment_names = args.experiment_name or ["eurosat_clip"]
+    if len(inputs) != len(experiment_names):
+        raise ValueError(
+            "The number of --input values must match the number of "
+            "--experiment-name values."
+        )
+
+    experiments = {}
+    for input_path, experiment_name in zip(inputs, experiment_names):
+        experiments[experiment_name] = {"results": evaluate_artifact(input_path)}
 
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
-    scores = {"experiments": {args.experiment_name: {"results": results}}}
+    scores = {"experiments": experiments}
     output.write_text(json.dumps(scores, indent=2) + "\n")
     print(json.dumps(scores, indent=2))
 

@@ -1,9 +1,9 @@
 # Evaluation Protocol
 
-The evaluator reads a method artifact from `checkpoints/eurosat_outputs.npz`.
-The artifact must contain labels, calibration/test split indices, and per-class
-probability tables for each method. `eval/` does not import implementation code
-from `method/`.
+The evaluator reads method artifacts such as `checkpoints/eurosat_outputs.npz`
+and `checkpoints/clip_vit_b16_eurosat_outputs.npz`. Each artifact must contain
+labels, calibration/test split indices, and per-class probability tables for
+each method. `eval/` does not import implementation code from `method/`.
 
 For each split seed and conformal score, the calibration half is used to choose
 the split-conformal quantile, and metrics are computed on the held-out query

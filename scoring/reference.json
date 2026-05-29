@@ -2,7 +2,7 @@
   "experiments": {
     "eurosat_clip": {
       "description": "EuroSAT zero-shot conformal prediction. Paper reference values are the reported CLIP ViT-B/16 EuroSAT results.",
-      "weight": 1.0,
+      "weight": 0.65,
       "primary_metric": "alpha_0_1_size",
       "metrics": {
         "top1_accuracy": {"higher_is_better": true, "coefficient": 0.4},
@@ -73,6 +73,82 @@
           "alpha_0_05_coverage": 0.951,
           "alpha_0_05_size": 3.45,
           "alpha_0_05_ccv": 2.68
+        }
+      }
+    },
+    "eurosat_clip_vit_b32": {
+      "description": "EuroSAT zero-shot conformal prediction. Paper reference values are the reported CLIP ViT-B/32 EuroSAT results from Appendix Table 13.",
+      "weight": 0.35,
+      "primary_metric": "alpha_0_1_size",
+      "metrics": {
+        "top1_accuracy": {"higher_is_better": true, "coefficient": 0.4},
+        "alpha_0_1_coverage": {"higher_is_better": true, "coefficient": 0.5},
+        "alpha_0_1_size": {"higher_is_better": false, "coefficient": -1.0},
+        "alpha_0_1_ccv": {"higher_is_better": false, "coefficient": -0.4},
+        "alpha_0_05_coverage": {"higher_is_better": true, "coefficient": 0.4},
+        "alpha_0_05_size": {"higher_is_better": false, "coefficient": -0.8},
+        "alpha_0_05_ccv": {"higher_is_better": false, "coefficient": -0.3}
+      },
+      "results": {
+        "clip_zero_shot_lac": {
+          "type": "baseline",
+          "top1_accuracy": 45.2,
+          "alpha_0_1_coverage": 0.899,
+          "alpha_0_1_size": 4.97,
+          "alpha_0_1_ccv": 12.26,
+          "alpha_0_05_coverage": 0.949,
+          "alpha_0_05_size": 6.02,
+          "alpha_0_05_ccv": 6.47
+        },
+        "conf_ot_lac": {
+          "type": "proposed",
+          "top1_accuracy": 52.0,
+          "alpha_0_1_coverage": 0.900,
+          "alpha_0_1_size": 3.40,
+          "alpha_0_1_ccv": 7.056,
+          "alpha_0_05_coverage": 0.950,
+          "alpha_0_05_size": 4.54,
+          "alpha_0_05_ccv": 4.66
+        },
+        "clip_zero_shot_aps": {
+          "type": "baseline",
+          "top1_accuracy": 45.2,
+          "alpha_0_1_coverage": 0.900,
+          "alpha_0_1_size": 5.08,
+          "alpha_0_1_ccv": 11.02,
+          "alpha_0_05_coverage": 0.949,
+          "alpha_0_05_size": 6.18,
+          "alpha_0_05_ccv": 6.27
+        },
+        "conf_ot_aps": {
+          "type": "proposed",
+          "top1_accuracy": 52.0,
+          "alpha_0_1_coverage": 0.900,
+          "alpha_0_1_size": 3.93,
+          "alpha_0_1_ccv": 6.57,
+          "alpha_0_05_coverage": 0.951,
+          "alpha_0_05_size": 5.02,
+          "alpha_0_05_ccv": 3.81
+        },
+        "clip_zero_shot_raps": {
+          "type": "baseline",
+          "top1_accuracy": 45.2,
+          "alpha_0_1_coverage": 0.900,
+          "alpha_0_1_size": 5.07,
+          "alpha_0_1_ccv": 11.15,
+          "alpha_0_05_coverage": 0.949,
+          "alpha_0_05_size": 6.22,
+          "alpha_0_05_ccv": 6.37
+        },
+        "conf_ot_raps": {
+          "type": "proposed",
+          "top1_accuracy": 52.0,
+          "alpha_0_1_coverage": 0.899,
+          "alpha_0_1_size": 3.91,
+          "alpha_0_1_ccv": 6.64,
+          "alpha_0_05_coverage": 0.950,
+          "alpha_0_05_size": 5.01,
+          "alpha_0_05_ccv": 3.84
         }
       }
     }

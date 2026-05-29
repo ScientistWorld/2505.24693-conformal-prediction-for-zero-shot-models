@@ -7,7 +7,8 @@ prediction sets. Conf-OT uses calibration-label class marginals and optimal
 transport scaling over calibration plus query logits to adapt the zero-shot
 probabilities without training the model.
 
-This workspace reproduces the EuroSAT experiment with CLIP ViT-B/16. It compares the
-unadapted zero-shot probabilities against Conf-OT under LAC, APS, and RAPS
-conformal scores, measuring top-1 accuracy, coverage, set size, and
-class-conditional coverage gap.
+This workspace reproduces the EuroSAT experiment with CLIP ViT-B/16 and an
+additional CLIP ViT-B/32 backbone setting. It compares the unadapted zero-shot
+probabilities against Conf-OT under LAC, APS, and RAPS conformal scores,
+measuring top-1 accuracy, coverage, set size, and class-conditional coverage
+gap.

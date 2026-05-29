@@ -7,10 +7,11 @@ prediction sets. Conf-OT uses calibration-label class marginals and optimal
 transport scaling over calibration plus query logits to adapt the zero-shot
 probabilities without training the model.
 
-This workspace reproduces the EuroSAT experiment with CLIP ViT-B/16. It compares the
-unadapted zero-shot probabilities against Conf-OT under LAC, APS, and RAPS
-conformal scores, measuring top-1 accuracy, coverage, set size, and
-class-conditional coverage gap.
+This workspace reproduces the EuroSAT experiment with CLIP ViT-B/16 and an
+additional CLIP ViT-B/32 backbone setting. It compares the unadapted zero-shot
+probabilities against Conf-OT under LAC, APS, and RAPS conformal scores,
+measuring top-1 accuracy, coverage, set size, and class-conditional coverage
+gap.
 
 ---
 
@@ -59,10 +60,10 @@ runs it on CLIP logits in `method/run_conf_ot.py`.
 
 # Evaluation Protocol
 
-The evaluator reads a method artifact from `checkpoints/eurosat_outputs.npz`.
-The artifact must contain labels, calibration/test split indices, and per-class
-probability tables for each method. `eval/` does not import implementation code
-from `method/`.
+The evaluator reads method artifacts such as `checkpoints/eurosat_outputs.npz`
+and `checkpoints/clip_vit_b16_eurosat_outputs.npz`. Each artifact must contain
+labels, calibration/test split indices, and per-class probability tables for
+each method. `eval/` does not import implementation code from `method/`.
 
 For each split seed and conformal score, the calibration half is used to choose
 the split-conformal quantile, and metrics are computed on the held-out query
@@ -122,12 +123,30 @@ regularization settings follow the paper: `k_reg=1` and `lambda=0.001`.
 
 </details>
 
+### Iteration 2: gpt-5.5
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 4m | **GPU**: 0.0h
+- **Jobs**: 4 total (3 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-05-29 02:20] - core_claim_plus
+- Audited the existing implementation and confirmed it implements the paper's
+  Conf-OT Sinkhorn transport over zero-shot CLIP logits, not a surrogate.
+- Added paper reference values and scoring support for the EuroSAT CLIP
+  ViT-B/32 backbone setting from Appendix Table 13.
+- Job `4cd36e05-8ad` regenerated the ViT-B/32 Conf-OT artifact, evaluated both
+  ViT-B/16 and ViT-B/32 experiments, and passed `validate.py --compare`.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Completed at milestone `core_claim_plus`.

@@ -1,7 +1,7 @@
 {
   "experiments": {
-    "eurosat_clip_vit_b32": {
-      "description": "EuroSAT zero-shot conformal prediction. Paper reference values are the reported ViT-B/16 EuroSAT results; this environment reproduces the same protocol with the smaller openai/clip-vit-base-patch32 checkpoint.",
+    "eurosat_clip": {
+      "description": "EuroSAT zero-shot conformal prediction. Paper reference values are the reported CLIP ViT-B/16 EuroSAT results.",
       "weight": 1.0,
       "primary_metric": "alpha_0_1_size",
       "metrics": {

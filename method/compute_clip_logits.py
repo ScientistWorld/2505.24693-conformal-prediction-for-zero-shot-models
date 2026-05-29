@@ -76,7 +76,7 @@ def main() -> None:
         paths=np.asarray(paths),
         class_names=np.asarray(EUROSAT_CLASSES),
         prompts=np.asarray(prompts),
-        model_id=np.asarray(["openai/clip-vit-base-patch32"]),
+        model_id=np.asarray([model_dir.name]),
         limit_per_class=np.asarray([args.limit_per_class if args.limit_per_class else -1]),
         subset_seed=np.asarray([args.subset_seed]),
     )

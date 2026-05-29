@@ -6,22 +6,24 @@
   size and class-conditional coverage gap for zero-shot CLIP while preserving
   target coverage.
 - Required resources are present under `data/downloads/`: EuroSAT RGB archive
-  and the Hugging Face `openai/clip-vit-base-patch32` model files.
+  and the Hugging Face CLIP ViT-B/32 and ViT-B/16 model files.
 - Implemented CLIP logit extraction, Conf-OT Sinkhorn scaling, zero-shot
   baseline artifact generation, and split-conformal evaluation for LAC, APS,
   and RAPS.
 
 ## Results Achieved
 
-No successful compute-node results yet. The first job reached the container and
-dependency setup, but failed before inference because direct script execution
-did not put the workspace root on Python's import path.
+Job `94ea3295-591` ran end-to-end with CLIP ViT-B/32 on the 8,100-image EuroSAT
+subset. Conf-OT preserved nominal coverage while improving top-1 accuracy from
+40.52 to 47.50. At `alpha=0.10`, LAC set size dropped from 4.96 to 3.48 and
+class-conditional coverage gap dropped from 51.10 to 14.46 percentage points.
+APS and RAPS show the same pattern.
 
 ## Deviations From Paper
 
-- The paper reports EuroSAT results for CLIP ViT-B/16. This reproduction uses
-  `openai/clip-vit-base-patch32` to reduce model size and setup risk while
-  preserving the paper's algorithm and evaluation procedure.
+- The first successful run used `openai/clip-vit-base-patch32` to reduce setup
+  risk. The next submitted run uses `openai/clip-vit-base-patch16`, matching
+  the paper's reported backbone for the EuroSAT reference values.
 - The public EuroSAT RGB archive does not include the exact benchmark split
   used by the paper. This environment constructs a deterministic stratified
   8,100-image subset to match the paper's test-set size, then uses the paper's
@@ -29,9 +31,8 @@ did not put the workspace root on Python's import path.
 
 ## What Remains
 
-- Run the resubmitted GPU job with module-based script entry points.
-- Compare Conf-OT against the zero-shot baseline in `scoring/scores.json`.
-- Update `MILESTONES.md` after the job result justifies a higher milestone.
+- Run the submitted ViT-B/16 job for a closer numerical reproduction.
+- Inspect whether the ViT-B/16 run strengthens the already observed core claim.
 
 ## Issues Encountered
 

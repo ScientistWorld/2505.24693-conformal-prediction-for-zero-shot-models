@@ -90,6 +90,7 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument("--input", default="checkpoints/eurosat_outputs.npz")
     parser.add_argument("--output", default="scoring/scores.json")
+    parser.add_argument("--experiment-name", default="eurosat_clip")
     return parser.parse_args()
 
 
@@ -114,7 +115,7 @@ def main() -> None:
 
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
-    scores = {"experiments": {"eurosat_clip_vit_b32": {"results": results}}}
+    scores = {"experiments": {args.experiment_name: {"results": results}}}
     output.write_text(json.dumps(scores, indent=2) + "\n")
     print(json.dumps(scores, indent=2))
 

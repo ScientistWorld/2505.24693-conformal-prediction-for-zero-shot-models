@@ -5,5 +5,6 @@
 - [x] Implement Conf-OT transport adaptation.
 - [x] Implement artifact-based conformal evaluator.
 - [x] Package download, method, baseline, evaluation, and reproduction scripts.
-- [ ] Run the GPU job end-to-end.
-- [ ] Inspect reproduced scores and update milestone above `none` if supported.
+- [x] Run the GPU job end-to-end.
+- [x] Inspect reproduced scores and update milestone above `none` if supported.
+- [ ] Run CLIP ViT-B/16 follow-up for closer paper-scale reproduction.

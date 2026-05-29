@@ -1,6 +1,6 @@
 {
   "experiments": {
-    "eurosat_clip_vit_b32": {
+    "eurosat_clip": {
       "results": {
         "clip_zero_shot_lac": {
           "top1_accuracy": 40.52222222222222,

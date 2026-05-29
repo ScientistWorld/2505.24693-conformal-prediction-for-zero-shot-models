@@ -1,5 +1,5 @@
 action: submit
 gpus: 1
 test: false
-milestone: none
-notes: "Retry Conf-OT EuroSAT after fixing package imports; expected to run CLIP inference, OT adaptation, evaluation, and score comparison."
+milestone: core_claim
+notes: "Run the CLIP ViT-B/16 EuroSAT follow-up using the same Conf-OT pipeline for a closer reproduction of the paper's reported backbone."

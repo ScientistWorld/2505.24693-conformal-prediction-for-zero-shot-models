@@ -127,4 +127,7 @@ regularization settings follow the paper: `k_reg=1` and `lambda=0.001`.
 
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: core_claim**
+
+## Stop Justification
+- Completed at milestone `core_claim`.

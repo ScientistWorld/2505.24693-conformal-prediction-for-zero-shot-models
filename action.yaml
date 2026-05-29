@@ -1,3 +1,8 @@
-action: done
-milestone: core_claim_plus
-notes: "Core Conf-OT claim reproduced on EuroSAT with CLIP ViT-B/32 and the paper-reported ViT-B/16 backbone; environment, evaluator, scores, and documentation are packaged."
+# IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
+# Do NOT sleep, poll, or wait for jobs. The system reads this file
+# only after your turn ends. Sleeping blocks the entire pipeline.
+action: pending
+gpus: 1
+test: false
+milestone: core_claim
+notes: ""

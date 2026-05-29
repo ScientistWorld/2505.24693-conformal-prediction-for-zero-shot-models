@@ -1,4 +1,5 @@
 action: done
 gpus: 0
 test: false
+milestone: core_claim_plus
 notes: "Deterministic class-stratified IID half split over EuroSAT query artifacts; 108 train metrics and 108 test metrics across 2 experiments/6 methods/9 metrics; train-test gaps are small, coverage stays near nominal, and proposed methods preserve size/accuracy gains on held-out test. No remaining nulls or evaluator caveats."

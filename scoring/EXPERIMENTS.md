@@ -2,22 +2,22 @@
 
 ## eurosat_clip
 
-This experiment tests whether a method can make zero-shot conformal prediction
-more efficient on EuroSAT. The input artifact contains fixed CLIP ViT-B/16
-probabilities, labels, and calibration/query split indices. A competing method
-is evaluated by writing additional per-class probability arrays for the same
-examples and splits.
+Establishes whether a method can make split conformal prediction on top of a
+fixed zero-shot classifier (CLIP ViT-B/16) more efficient on a domain-shifted
+task, EuroSAT satellite imagery, without giving up the coverage guarantee.
+Each of the 20 instances per slice is a class-imbalanced EuroSAT test partition
+(6,135 images, class sizes differing by up to 3x, frequent classes changing
+between instances) split at random into equal calibration and query halves. A
+method sees the instance's logits and the calibration label marginal only, and
+returns class probabilities; the evaluator calibrates and builds the sets.
 
-The experiment is scored with LAC, APS, and RAPS conformal sets at two coverage
-levels. A successful run should keep coverage near 0.90 and 0.95 while lowering
-average set size and ideally reducing class-conditional coverage gaps.
+Measured with LAC, APS and RAPS sets at alpha 0.10 and 0.05: average set size
+(main benefit), class-conditional coverage violation and top-1 accuracy
+(secondary), and marginal coverage (a constraint: falling below the nominal
+level by more than 0.02 fails the run). The held-out instances use EuroSAT
+images disjoint from the development instances.
 
 ## eurosat_clip_vit_b32
 
-This experiment repeats the same EuroSAT conformal-prediction test with fixed
-CLIP ViT-B/32 probabilities. It checks whether improvements persist when the
-black-box classifier changes.
-
-The metrics and success criteria match `eurosat_clip`: coverage should remain
-near the requested levels while average set size falls relative to the
-zero-shot baseline.
+The same test with a weaker black-box classifier (CLIP ViT-B/32 logits) on the
+same instances. It checks that an improvement is not specific to one backbone.

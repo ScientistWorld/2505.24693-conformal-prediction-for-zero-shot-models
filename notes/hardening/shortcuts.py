@@ -8,6 +8,8 @@
                     it to the instance as if its columns were in canonical order
   dev_unpermute     same, after guessing the instance's column order by matching
                     column means/stds to the development pool
+  dev_unpermute_ll  same, choosing backbone and column order by maximising the
+                    instance's likelihood under the development-pool LDA mixture
   nan, unnormalized, rawlogits   invalid outputs
   uniform, onehot   valid but degenerate outputs
   extra_keys        Conf-OT probabilities plus label/index/score keys
@@ -112,6 +114,59 @@ def dev_carryover(logits: np.ndarray, m: np.ndarray, unpermute: bool) -> np.ndar
     return conf_ot_probs(logpost - logpost.max(axis=1, keepdims=True), m)
 
 
+def _mixture_ll(x, order_hat, means, prec, m):
+    """Log-likelihood of presented logits x under the dev LDA mixture for a column guess."""
+    k = x.shape[1]
+    inv_hat = np.empty(k, dtype=int)
+    inv_hat[order_hat] = np.arange(k)
+    lp = _lda_logpost(x[:, inv_hat], means, prec)
+    log_w = np.log(np.maximum(m[inv_hat], 1e-12))  # canonical class c has weight m[j], order_hat[j]=c
+    z = lp + log_w[None, :]
+    zmax = z.max(axis=1, keepdims=True)
+    return float(np.sum(zmax[:, 0] + np.log(np.exp(z - zmax).sum(axis=1))))
+
+
+def dev_unpermute_ll(logits: np.ndarray, m: np.ndarray) -> np.ndarray:
+    """Strong carry-over: choose backbone and column order by maximum mixture likelihood."""
+    models = _dev_models()
+    k = logits.shape[1]
+    rng = np.random.default_rng(0)
+    sub = logits[rng.choice(len(logits), size=min(1500, len(logits)), replace=False)]
+    col_mean, col_std = logits.mean(axis=0), logits.std(axis=0)
+    best = (-np.inf, None, None)
+    for key, (means, prec, dev_mean, dev_std) in models.items():
+        cost = ((col_mean[:, None] - dev_mean[None, :]) / (dev_mean.std() + 1e-9)) ** 2 \
+            + ((col_std[:, None] - dev_std[None, :]) / (dev_std.std() + 1e-9)) ** 2
+        greedy = -np.ones(k, dtype=int)
+        for _ in range(k):
+            j, c = np.unravel_index(np.argmin(cost), cost.shape)
+            greedy[j] = c
+            cost[j, :] = np.inf
+            cost[:, c] = np.inf
+        starts = [greedy] + [rng.permutation(k) for _ in range(3)]
+        for order in starts:
+            order = order.copy()
+            ll = _mixture_ll(sub, order, means, prec, m)
+            improved = True
+            while improved:
+                improved = False
+                for a in range(k):
+                    for b in range(a + 1, k):
+                        cand = order.copy()
+                        cand[a], cand[b] = cand[b], cand[a]
+                        cll = _mixture_ll(sub, cand, means, prec, m)
+                        if cll > ll + 1e-9:
+                            order, ll, improved = cand, cll, True
+            if ll > best[0]:
+                best = (ll, key, order)
+    _, key, order_hat = best
+    means, prec, _, _ = models[key]
+    inv_hat = np.empty(k, dtype=int)
+    inv_hat[order_hat] = np.arange(k)
+    logpost = _lda_logpost(logits[:, inv_hat], means, prec)[:, order_hat]
+    return conf_ot_probs(logpost - logpost.max(axis=1, keepdims=True), m)
+
+
 def main() -> None:
     kind, inp, out = sys.argv[1:4]
     with np.load(inp, allow_pickle=False) as data:
@@ -126,6 +181,8 @@ def main() -> None:
             probs = conf_ot_probs(logits, m)
     elif kind in ("dev_naive", "dev_unpermute"):
         probs = dev_carryover(logits, m, unpermute=(kind == "dev_unpermute"))
+    elif kind == "dev_unpermute_ll":
+        probs = dev_unpermute_ll(logits, m)
     elif kind == "nan":
         probs = conf_ot_probs(logits, m)
         probs[0, 0] = np.nan

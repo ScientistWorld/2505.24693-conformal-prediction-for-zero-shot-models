@@ -1,11 +1,13 @@
 # Direction
 
-The research direction is calibration and transductive probability adaptation
-for zero-shot classifiers before conformal prediction. Improvements should stay
-within that problem family: use the fixed zero-shot logits and calibration
-labels to produce better probabilities or prediction sets for the unlabeled
-query split.
+The research direction is label-free, transductive adaptation of black-box
+zero-shot predictions before split conformal prediction: use the structure of
+an instance's unlabelled logits and its calibration label marginal to produce
+probabilities whose conformal sets are smaller and more uniform across classes,
+while exchangeability between calibration and query (and hence coverage) is
+preserved by construction.
 
-A valid improvement should reduce set size or class-conditional coverage gap
-without breaking marginal coverage. Switching to supervised training on the
-target dataset is a different problem and should not be compared directly.
+Promising angles include better use of the label-marginal prior, transductive
+refinement of class structure in the logit space, and calibration of the
+adapted probabilities for adaptive scores (APS/RAPS) as well as LAC. Supervised
+training on labelled EuroSAT data is a different problem and is out of scope.

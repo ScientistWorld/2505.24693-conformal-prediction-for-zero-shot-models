@@ -1,20 +1,18 @@
 # Method
 
 The paper proposes Conf-OT, a transductive post-processing step for zero-shot
-models before conformal prediction.
+models before split conformal prediction (Algorithm 1).
 
-Given zero-shot logits for calibration and query examples, Conf-OT forms a
-class-by-example score matrix and exponentiates it with temperature `tau=1`.
-It then performs Sinkhorn scaling for `T=3` iterations. The row marginal is the
-class distribution estimated from calibration labels, and the column marginal is
-uniform over all calibration and query examples. The scaled transport plan is
-column-normalized to produce adapted class probabilities for every example.
+Given the zero-shot logits of all calibration and query examples, Conf-OT
+builds the class-by-example matrix `Q(0) = exp(S / tau) / sum(exp(S / tau))`
+with `tau = 1`, and runs `T = 3` Sinkhorn-Knopp iterations so the row (class)
+marginal matches the label marginal `m` observed on the calibration labels and
+the column (example) marginal is uniform. The rescaled codes
+`Diag(r) Q(0) Diag(c)` are normalised per example into class probabilities.
+Standard split conformal prediction (LAC, APS or RAPS) is then run on these
+probabilities; in this gym the evaluator performs that step.
 
-Those probabilities are then passed to standard split conformal prediction
-using LAC, APS, or RAPS nonconformity scores. The key claim is that this
-transport correction improves zero-shot probabilities enough to reduce average
-prediction-set size and class-conditional coverage gaps while maintaining the
-nominal marginal coverage.
-
-This reproduction implements the Conf-OT computation in `method/conf_ot.py` and
-runs it on CLIP logits in `method/run_conf_ot.py`.
+Implementation: `method/conf_ot.py` (the transport), `method/predict.py`
+(reads an instance, writes probabilities) and `method/predictors/conf_ot.sh`
+(the predictor the evaluators run). The zero-shot baseline (softmax of the
+logits) is `baseline/predictors/clip_zero_shot.sh`.

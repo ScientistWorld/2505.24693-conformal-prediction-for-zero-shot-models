@@ -22,7 +22,7 @@
         },
         "alpha_0_1_ccv": {
           "higher_is_better": false,
-          "coefficient": -0.5,
+          "coefficient": -0.2,
           "description": "Class-conditional coverage violation at alpha=0.10: mean over classes of |class coverage - 0.90|, in percentage points (paper Eq. 16)."
         },
         "alpha_0_05_coverage": {
@@ -32,12 +32,12 @@
         },
         "alpha_0_05_size": {
           "higher_is_better": false,
-          "coefficient": -0.8,
+          "coefficient": -0.7,
           "description": "Average prediction-set size at alpha=0.05."
         },
         "alpha_0_05_ccv": {
           "higher_is_better": false,
-          "coefficient": -0.3,
+          "coefficient": -0.1,
           "description": "Class-conditional coverage violation at alpha=0.05 (mean over classes, percentage points)."
         }
       },
@@ -126,7 +126,7 @@
         },
         "alpha_0_1_ccv": {
           "higher_is_better": false,
-          "coefficient": -0.5,
+          "coefficient": -0.2,
           "description": "Class-conditional coverage violation at alpha=0.10: mean over classes of |class coverage - 0.90|, in percentage points (paper Eq. 16)."
         },
         "alpha_0_05_coverage": {
@@ -136,12 +136,12 @@
         },
         "alpha_0_05_size": {
           "higher_is_better": false,
-          "coefficient": -0.8,
+          "coefficient": -0.7,
           "description": "Average prediction-set size at alpha=0.05."
         },
         "alpha_0_05_ccv": {
           "higher_is_better": false,
-          "coefficient": -0.3,
+          "coefficient": -0.1,
           "description": "Class-conditional coverage violation at alpha=0.05 (mean over classes, percentage points)."
         }
       },

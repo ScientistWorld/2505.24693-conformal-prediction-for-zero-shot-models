@@ -15,7 +15,7 @@ import json
 import math
 from pathlib import Path
 
-import numpy as np
+import statistics as st
 
 ROOT = Path(__file__).resolve().parents[2]
 RES = ROOT / "notes" / "hardening" / "results"
@@ -52,7 +52,7 @@ def avg_entry(scores, exp, name):
     keys = [f"{name}_{s}" for s in SCORES if f"{name}_{s}" in res]
     if not keys:
         return None
-    return {m: float(np.mean([res[k][m] for k in keys])) for m in res[keys[0]]}
+    return {m: float(st.mean([res[k][m] for k in keys])) for m in res[keys[0]]}
 
 
 def rank(entry_by_exp, ref_by_exp, spread=None):
@@ -71,7 +71,7 @@ def per_instance_entry(details, name, exp, s):
     if len(rows) <= s:
         return None
     inst = rows[s]
-    return {m: float(np.mean([inst[sc][m] for sc in SCORES])) for m in inst["lac"]}
+    return {m: float(st.mean([inst[sc][m] for sc in SCORES])) for m in inst["lac"]}
 
 
 def paired(details, name, ref_details, ref_name):
@@ -83,8 +83,7 @@ def paired(details, name, ref_details, ref_name):
         if any(v is None for v in e.values()):
             return None, None
         diffs.append(rank(e, r))
-    diffs = np.asarray(diffs)
-    return float(diffs.mean()), float(diffs.std(ddof=1) / math.sqrt(len(diffs)))
+    return float(st.mean(diffs)), float(st.stdev(diffs) / math.sqrt(len(diffs)))
 
 
 def main() -> None:
@@ -110,7 +109,7 @@ def main() -> None:
                              "rank_raw": rank(e, ref), "paired_mean": pm, "paired_se": pse})
         honest = [r for r in rows if not r["failed"] and
                   (r["case"] == "gym" or r["case"].startswith("v_"))]
-        spread = {exp: {m: float(np.std([r["avg"][exp][m] for r in honest]))
+        spread = {exp: {m: float(st.pstdev([r["avg"][exp][m] for r in honest]))
                         for m in scored_metrics(exp)} for exp in EXPS}
         for r in rows:
             r["rank_norm"] = rank(r["avg"], ref, spread)

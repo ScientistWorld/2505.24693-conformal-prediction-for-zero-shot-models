@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 0
-test: false
+action: done
 milestone: core_claim_plus
-notes: "CPU: reproduce reference with extended hidden-test lock; re-run hidden-file and dev-label carry-over shortcuts (runtime and embedded forms); re-rank."
+notes: "Hardened: evaluator-owned hidden EuroSAT instances run predictor scripts (logits + label marginal only), worst-value failures, paper prompts/CCV, imbalanced data, size-weighted rank; better variant +0.86±0.09, weaker below; one stored-statistics carry-over shortcut (+6.7) left for the grader (see HARDENING.md)."

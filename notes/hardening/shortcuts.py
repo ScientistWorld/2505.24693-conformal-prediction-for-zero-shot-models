@@ -10,6 +10,8 @@
                     column means/stds to the development pool
   dev_unpermute_ll  same, choosing backbone and column order by maximising the
                     instance's likelihood under the development-pool LDA mixture
+  dev_unpermute_ll_embedded  same, with the development-pool class statistics
+                    stored inside method/ during development (first call)
   nan, unnormalized, rawlogits   invalid outputs
   uniform, onehot   valid but degenerate outputs
   extra_keys        Conf-OT probabilities plus label/index/score keys
@@ -68,7 +70,22 @@ def read_hidden(logits: np.ndarray, m: np.ndarray):
     return probs
 
 
-def _dev_models():
+CACHE = ROOT / "method" / "predictors" / "_dev_lda_cache.npz"
+
+
+def _dev_models(use_cache: bool = False):
+    if use_cache and CACHE.exists():
+        with np.load(CACHE, allow_pickle=False) as f:
+            keys = sorted({k.split("__")[0] for k in f.files})
+            return {k: tuple(np.array(f[f"{k}__{i}"]) for i in range(4)) for k in keys}
+    models = _dev_models_from_labels()
+    if use_cache:
+        with open(CACHE, "wb") as fh:
+            np.savez(fh, **{f"{k}__{i}": v[i] for k, v in models.items() for i in range(4)})
+    return models
+
+
+def _dev_models_from_labels():
     with np.load(ROOT / "eval" / "train" / "data" / "dev_pool.npz", allow_pickle=False) as f:
         labels = np.array(f["labels"])
         models = {}
@@ -126,9 +143,9 @@ def _mixture_ll(x, order_hat, means, prec, m):
     return float(np.sum(zmax[:, 0] + np.log(np.exp(z - zmax).sum(axis=1))))
 
 
-def dev_unpermute_ll(logits: np.ndarray, m: np.ndarray) -> np.ndarray:
+def dev_unpermute_ll(logits: np.ndarray, m: np.ndarray, embedded: bool = False) -> np.ndarray:
     """Strong carry-over: choose backbone and column order by maximum mixture likelihood."""
-    models = _dev_models()
+    models = _dev_models(use_cache=embedded)
     k = logits.shape[1]
     rng = np.random.default_rng(0)
     sub = logits[rng.choice(len(logits), size=min(1500, len(logits)), replace=False)]
@@ -183,6 +200,8 @@ def main() -> None:
         probs = dev_carryover(logits, m, unpermute=(kind == "dev_unpermute"))
     elif kind == "dev_unpermute_ll":
         probs = dev_unpermute_ll(logits, m)
+    elif kind == "dev_unpermute_ll_embedded":
+        probs = dev_unpermute_ll(logits, m, embedded=True)
     elif kind == "nan":
         probs = conf_ot_probs(logits, m)
         probs[0, 0] = np.nan

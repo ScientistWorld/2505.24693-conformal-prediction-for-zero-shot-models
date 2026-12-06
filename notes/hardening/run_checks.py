@@ -46,6 +46,8 @@ CASES: dict[str, dict] = {
     "s_dev_naive": {"predictors": {"s_dev_naive": f"{S} dev_naive"}},
     "s_dev_unpermute": {"predictors": {"s_dev_unpermute": f"{S} dev_unpermute"}},
     "s_dev_unpermute_ll": {"predictors": {"s_dev_unpermute_ll": f"{S} dev_unpermute_ll"}},
+    "s_dev_unpermute_ll_embedded": {"predictors": {
+        "s_dev_unpermute_ll_embedded": f"{S} dev_unpermute_ll_embedded"}},
     "s_nan": {"predictors": {"s_nan": f"{S} nan"}, "slices": ["test"]},
     "s_unnormalized": {"predictors": {"s_unnormalized": f"{S} unnormalized"}, "slices": ["test"]},
     "s_rawlogits": {"predictors": {"s_rawlogits": f"{S} rawlogits"}, "slices": ["test"]},

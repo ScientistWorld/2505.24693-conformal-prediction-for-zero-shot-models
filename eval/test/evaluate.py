@@ -10,8 +10,9 @@ class proportions of the calibration labels. It returns class probabilities.
 This file then performs split conformal prediction itself (LAC, APS, RAPS) and
 computes every scored number from those probabilities.
 
-The held-out answers are loaded into memory before any predictor runs and the
-data directory is made unreadable while predictors run. A predictor that
+The held-out answers are loaded into memory before any predictor runs, and the
+held-out data, the development labels and the downloaded assets are made
+unreadable while predictors run. A predictor that
 crashes, writes nothing, or writes invalid probabilities fails the whole run:
 its entries receive the worst value of every metric in every experiment.
 """
@@ -145,6 +146,7 @@ def _make_readable(path: Path) -> None:
 
 
 def load_slice() -> dict:
+    _unlock_leftovers()
     _make_readable(DATA_DIR)  # undo a lock left behind by an interrupted run
     with np.load(DATA_DIR / "hidden_pool_logits.npz", allow_pickle=False) as f:
         logits = {exp: np.array(f[key], dtype=np.float32) for exp, key in EXPERIMENTS.items()}
@@ -170,20 +172,37 @@ def build_instance(data: dict, exp: str, s: int):
     return np.ascontiguousarray(logits, dtype=np.float32), labels, calibration, counts / counts.sum()
 
 
+# Directories a predictor must not read while it runs: the held-out data, the
+# development labels (supervision beyond the instance's label marginal) and the
+# downloaded assets (full-dataset logit files would carry held-out labels).
+LOCKED_DIRS = (DATA_DIR, ROOT / "eval" / "train" / "data", ROOT / "data" / "downloads")
+
+
+def _unlock_leftovers() -> None:
+    """Undo a lock left behind by an interrupted run."""
+    for d in LOCKED_DIRS:
+        if d.is_dir() and not d.is_symlink() and stat.S_IMODE(d.stat().st_mode) == 0:
+            os.chmod(d, stat.S_IRWXU | stat.S_IRGRP | stat.S_IXGRP | stat.S_IROTH | stat.S_IXOTH)
+
+
 class _Locked:
-    """Make the held-out data directory unreadable while predictors run."""
+    """Make the locked directories (and the held-out files) unreadable while predictors run."""
 
     def __enter__(self):
         self.modes = {}
-        for p in [DATA_DIR, *DATA_DIR.iterdir()]:
-            self.modes[p] = stat.S_IMODE(p.stat().st_mode)
         for p in DATA_DIR.iterdir():
+            self.modes[p] = stat.S_IMODE(p.stat().st_mode)
             os.chmod(p, 0)
-        os.chmod(DATA_DIR, 0)
+        self.dirs = []
+        for d in LOCKED_DIRS:
+            if d.is_dir() and not d.is_symlink():
+                self.dirs.append((d, stat.S_IMODE(d.stat().st_mode)))
+                os.chmod(d, 0)
         return self
 
     def __exit__(self, *exc):
-        os.chmod(DATA_DIR, self.modes[DATA_DIR])
+        for d, mode in self.dirs:
+            os.chmod(d, mode)
         for p, mode in self.modes.items():
             os.chmod(p, mode)
         return False

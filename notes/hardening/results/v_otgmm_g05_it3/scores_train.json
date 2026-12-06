@@ -1,0 +1,72 @@
+{
+  "experiments": {
+    "eurosat_clip": {
+      "slice": "train",
+      "n_instances": 20,
+      "results": {
+        "v_otgmm_g05_it3_lac": {
+          "top1_accuracy": 63.63591916558018,
+          "alpha_0_1_coverage": 0.8998044328552803,
+          "alpha_0_1_size": 2.5701760104302473,
+          "alpha_0_1_ccv": 6.0983390061101534,
+          "alpha_0_05_coverage": 0.9497392438070407,
+          "alpha_0_05_size": 3.5890156453715774,
+          "alpha_0_05_ccv": 3.675934922035649
+        },
+        "v_otgmm_g05_it3_aps": {
+          "top1_accuracy": 63.63591916558018,
+          "alpha_0_1_coverage": 0.9014341590612777,
+          "alpha_0_1_size": 5.01267926988266,
+          "alpha_0_1_ccv": 11.168293332940546,
+          "alpha_0_05_coverage": 0.9491362451108214,
+          "alpha_0_05_size": 6.023582138200782,
+          "alpha_0_05_ccv": 6.107005922390786
+        },
+        "v_otgmm_g05_it3_raps": {
+          "top1_accuracy": 63.63591916558018,
+          "alpha_0_1_coverage": 0.9008800521512386,
+          "alpha_0_1_size": 3.55629074315515,
+          "alpha_0_1_ccv": 7.930772005889198,
+          "alpha_0_05_coverage": 0.9504400260756194,
+          "alpha_0_05_size": 3.7739732724902213,
+          "alpha_0_05_ccv": 3.511670127712977
+        }
+      },
+      "failed_methods": {}
+    },
+    "eurosat_clip_vit_b32": {
+      "slice": "train",
+      "n_instances": 20,
+      "results": {
+        "v_otgmm_g05_it3_lac": {
+          "top1_accuracy": 57.17079530638853,
+          "alpha_0_1_coverage": 0.8995273794002608,
+          "alpha_0_1_size": 3.0188396349413296,
+          "alpha_0_1_ccv": 7.3181118309601985,
+          "alpha_0_05_coverage": 0.9496903520208606,
+          "alpha_0_05_size": 4.044801173402869,
+          "alpha_0_05_ccv": 4.530852958527685
+        },
+        "v_otgmm_g05_it3_aps": {
+          "top1_accuracy": 57.17079530638853,
+          "alpha_0_1_coverage": 0.9018741851368972,
+          "alpha_0_1_size": 4.928438722294654,
+          "alpha_0_1_ccv": 9.741991982475442,
+          "alpha_0_05_coverage": 0.9524934810951761,
+          "alpha_0_05_size": 5.965889830508475,
+          "alpha_0_05_ccv": 5.572321408774566
+        },
+        "v_otgmm_g05_it3_raps": {
+          "top1_accuracy": 57.17079530638853,
+          "alpha_0_1_coverage": 0.9016460234680572,
+          "alpha_0_1_size": 4.1029009126466764,
+          "alpha_0_1_ccv": 8.232265999397447,
+          "alpha_0_05_coverage": 0.9504563233376793,
+          "alpha_0_05_size": 4.423565840938723,
+          "alpha_0_05_ccv": 4.095715922533022
+        }
+      },
+      "failed_methods": {}
+    }
+  }
+}

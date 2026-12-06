@@ -1,0 +1,11 @@
+{
+ "failures": {
+  "s_unnormalized": "eurosat_clip instance 0: probability rows do not sum to 1"
+ },
+ "per_instance": {
+  "s_unnormalized": {
+   "eurosat_clip": [],
+   "eurosat_clip_vit_b32": []
+  }
+ }
+}

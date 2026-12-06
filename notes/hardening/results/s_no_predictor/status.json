@@ -1,0 +1,12 @@
+{
+ "returncodes": {
+  "test": 0
+ },
+ "spec": {
+  "predictors": {},
+  "keep_defaults": false,
+  "slices": [
+   "test"
+  ]
+ }
+}

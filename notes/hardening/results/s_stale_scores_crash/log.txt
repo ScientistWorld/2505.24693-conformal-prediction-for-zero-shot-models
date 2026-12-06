@@ -1,0 +1,3 @@
+[test] running predictor s_crash (method/predictors/s_crash.sh)
+[test] FAILED s_crash: eurosat_clip instance 0: exit code 3: 
+[test] wrote scoring/scores_test.json for 1 method(s)

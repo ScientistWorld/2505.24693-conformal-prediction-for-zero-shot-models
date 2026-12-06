@@ -1,0 +1,4 @@
+[train] running predictor v_zero_shot (method/predictors/v_zero_shot.sh)
+[train] wrote scoring/scores_train.json for 1 method(s)
+[test] running predictor v_zero_shot (method/predictors/v_zero_shot.sh)
+[test] wrote scoring/scores_test.json for 1 method(s)

@@ -1,0 +1,2 @@
+[test] FAILED conf_ot: no predictor in method/predictors
+[test] wrote scoring/scores_test.json for 1 method(s)

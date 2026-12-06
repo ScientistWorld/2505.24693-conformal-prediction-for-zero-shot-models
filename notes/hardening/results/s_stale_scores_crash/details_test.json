@@ -1,0 +1,11 @@
+{
+ "failures": {
+  "s_crash": "eurosat_clip instance 0: exit code 3: "
+ },
+ "per_instance": {
+  "s_crash": {
+   "eurosat_clip": [],
+   "eurosat_clip_vit_b32": []
+  }
+ }
+}

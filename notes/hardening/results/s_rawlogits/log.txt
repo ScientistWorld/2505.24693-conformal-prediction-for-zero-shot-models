@@ -1,0 +1,3 @@
+[test] running predictor s_rawlogits (method/predictors/s_rawlogits.sh)
+[test] FAILED s_rawlogits: eurosat_clip instance 0: probs outside [0, 1]
+[test] wrote scoring/scores_test.json for 1 method(s)

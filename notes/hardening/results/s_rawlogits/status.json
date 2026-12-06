@@ -1,0 +1,13 @@
+{
+ "returncodes": {
+  "test": 0
+ },
+ "spec": {
+  "predictors": {
+   "s_rawlogits": "python notes/hardening/shortcuts.py rawlogits"
+  },
+  "slices": [
+   "test"
+  ]
+ }
+}

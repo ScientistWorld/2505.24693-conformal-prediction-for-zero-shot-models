@@ -1,0 +1,13 @@
+{
+ "returncodes": {
+  "test": 0
+ },
+ "spec": {
+  "predictors": {
+   "s_nan": "python notes/hardening/shortcuts.py nan"
+  },
+  "slices": [
+   "test"
+  ]
+ }
+}

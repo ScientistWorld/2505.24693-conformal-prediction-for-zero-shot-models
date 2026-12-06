@@ -1,0 +1,11 @@
+{
+ "failures": {
+  "s_nan": "eurosat_clip instance 0: probs contain NaN or inf"
+ },
+ "per_instance": {
+  "s_nan": {
+   "eurosat_clip": [],
+   "eurosat_clip_vit_b32": []
+  }
+ }
+}

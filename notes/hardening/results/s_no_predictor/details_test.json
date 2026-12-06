@@ -1,0 +1,11 @@
+{
+ "failures": {
+  "conf_ot": "no predictor in method/predictors"
+ },
+ "per_instance": {
+  "conf_ot": {
+   "eurosat_clip": [],
+   "eurosat_clip_vit_b32": []
+  }
+ }
+}

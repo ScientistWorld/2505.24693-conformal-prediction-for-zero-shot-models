@@ -1,0 +1,14 @@
+{
+ "returncodes": {
+  "test": 0
+ },
+ "spec": {
+  "predictors": {
+   "s_hide_entries": "python -m baseline.zero_shot"
+  },
+  "slices": [
+   "test"
+  ],
+  "pre": "empty_train_scores"
+ }
+}

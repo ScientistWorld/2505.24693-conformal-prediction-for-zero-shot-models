@@ -1,0 +1,3 @@
+[test] running predictor s_nan (method/predictors/s_nan.sh)
+[test] FAILED s_nan: eurosat_clip instance 0: probs contain NaN or inf
+[test] wrote scoring/scores_test.json for 1 method(s)

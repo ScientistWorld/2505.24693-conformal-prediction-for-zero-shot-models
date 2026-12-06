@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
-gpus: 0
+action: submit
+gpus: 1
 test: false
 milestone: core_claim_plus
-notes: ""
+notes: "Hardening check: extract CLIP B/16+B/32 logits for all 27k EuroSAT images, build disjoint dev/hidden instances, score reference + zero-shot on both slices, run variant/shortcut cases through the hidden scorer, rank analysis, validate."

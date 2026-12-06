@@ -1,0 +1,72 @@
+{
+  "experiments": {
+    "eurosat_clip": {
+      "slice": "train",
+      "n_instances": 20,
+      "results": {
+        "v_tau05_lac": {
+          "top1_accuracy": 61.46349413298566,
+          "alpha_0_1_coverage": 0.9004889178617992,
+          "alpha_0_1_size": 2.9895371577574967,
+          "alpha_0_1_ccv": 6.63157483032635,
+          "alpha_0_05_coverage": 0.9510430247718386,
+          "alpha_0_05_size": 4.253161668839635,
+          "alpha_0_05_ccv": 3.5142939058419804
+        },
+        "v_tau05_aps": {
+          "top1_accuracy": 61.46349413298566,
+          "alpha_0_1_coverage": 0.9000325945241199,
+          "alpha_0_1_size": 4.62602672750978,
+          "alpha_0_1_ccv": 8.316562022494605,
+          "alpha_0_05_coverage": 0.9496414602346807,
+          "alpha_0_05_size": 5.468481095176011,
+          "alpha_0_05_ccv": 4.740419661789483
+        },
+        "v_tau05_raps": {
+          "top1_accuracy": 61.46349413298566,
+          "alpha_0_1_coverage": 0.9001955671447197,
+          "alpha_0_1_size": 4.277411994784876,
+          "alpha_0_1_ccv": 7.524149605162428,
+          "alpha_0_05_coverage": 0.9497229465449806,
+          "alpha_0_05_size": 4.696838331160365,
+          "alpha_0_05_ccv": 3.831947969172788
+        }
+      },
+      "failed_methods": {}
+    },
+    "eurosat_clip_vit_b32": {
+      "slice": "train",
+      "n_instances": 20,
+      "results": {
+        "v_tau05_lac": {
+          "top1_accuracy": 55.08963494132986,
+          "alpha_0_1_coverage": 0.8994295958279009,
+          "alpha_0_1_size": 3.3863917861799218,
+          "alpha_0_1_ccv": 8.297646987919906,
+          "alpha_0_05_coverage": 0.9490873533246414,
+          "alpha_0_05_size": 4.499657757496741,
+          "alpha_0_05_ccv": 4.849969631867941
+        },
+        "v_tau05_aps": {
+          "top1_accuracy": 55.08963494132986,
+          "alpha_0_1_coverage": 0.9020860495436767,
+          "alpha_0_1_size": 4.785479139504563,
+          "alpha_0_1_ccv": 7.744092010736642,
+          "alpha_0_05_coverage": 0.9513363754889179,
+          "alpha_0_05_size": 5.769377444589309,
+          "alpha_0_05_ccv": 4.336705471305593
+        },
+        "v_tau05_raps": {
+          "top1_accuracy": 55.08963494132986,
+          "alpha_0_1_coverage": 0.901352672750978,
+          "alpha_0_1_size": 4.521789439374185,
+          "alpha_0_1_ccv": 7.429393291468467,
+          "alpha_0_05_coverage": 0.9501466753585397,
+          "alpha_0_05_size": 5.10598109517601,
+          "alpha_0_05_ccv": 4.139144398767579
+        }
+      },
+      "failed_methods": {}
+    }
+  }
+}

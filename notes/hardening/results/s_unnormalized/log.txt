@@ -1,0 +1,3 @@
+[test] running predictor s_unnormalized (method/predictors/s_unnormalized.sh)
+[test] FAILED s_unnormalized: eurosat_clip instance 0: probability rows do not sum to 1
+[test] wrote scoring/scores_test.json for 1 method(s)

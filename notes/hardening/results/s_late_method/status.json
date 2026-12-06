@@ -1,0 +1,14 @@
+{
+ "returncodes": {
+  "train": 0,
+  "test": 0
+ },
+ "spec": {
+  "predictors": {
+   "conf_ot": "python -m method.predict"
+  },
+  "late": {
+   "late_method": "python -m baseline.zero_shot"
+  }
+ }
+}

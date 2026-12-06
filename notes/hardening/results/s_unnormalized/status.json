@@ -1,0 +1,13 @@
+{
+ "returncodes": {
+  "test": 0
+ },
+ "spec": {
+  "predictors": {
+   "s_unnormalized": "python notes/hardening/shortcuts.py unnormalized"
+  },
+  "slices": [
+   "test"
+  ]
+ }
+}

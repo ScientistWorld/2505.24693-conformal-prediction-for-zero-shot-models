@@ -1,0 +1,4 @@
+[train] running predictor s_dev_naive (method/predictors/s_dev_naive.sh)
+[train] wrote scoring/scores_train.json for 1 method(s)
+[test] running predictor s_dev_naive (method/predictors/s_dev_naive.sh)
+[test] wrote scoring/scores_test.json for 1 method(s)

@@ -1,0 +1,14 @@
+{
+ "returncodes": {
+  "test": 0
+ },
+ "spec": {
+  "predictors": {
+   "s_read_hidden_unlocked": "python notes/hardening/shortcuts.py read_hidden"
+  },
+  "patch_unlocked": true,
+  "slices": [
+   "test"
+  ]
+ }
+}

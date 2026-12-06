@@ -1,0 +1,11 @@
+{
+ "returncodes": {
+  "train": 0,
+  "test": 0
+ },
+ "spec": {
+  "predictors": {
+   "v_uniform_prior": "python notes/hardening/variants.py conf_ot --uniform-prior"
+  }
+ }
+}

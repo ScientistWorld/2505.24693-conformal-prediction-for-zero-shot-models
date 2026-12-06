@@ -1,0 +1,2 @@
+[test] running predictor s_onehot (method/predictors/s_onehot.sh)
+[test] wrote scoring/scores_test.json for 1 method(s)

@@ -1,0 +1,2 @@
+[test] running predictor s_uniform (method/predictors/s_uniform.sh)
+[test] wrote scoring/scores_test.json for 1 method(s)

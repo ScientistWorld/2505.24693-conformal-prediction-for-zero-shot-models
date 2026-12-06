@@ -1,0 +1,13 @@
+{
+ "returncodes": {
+  "test": 0
+ },
+ "spec": {
+  "predictors": {
+   "s_extra_keys": "python notes/hardening/shortcuts.py extra_keys"
+  },
+  "slices": [
+   "test"
+  ]
+ }
+}

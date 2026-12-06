@@ -1,0 +1,76 @@
+{
+  "experiments": {
+    "eurosat_clip": {
+      "slice": "test",
+      "n_instances": 20,
+      "results": {
+        "s_unnormalized_lac": {
+          "top1_accuracy": 0.0,
+          "alpha_0_1_coverage": 0.0,
+          "alpha_0_1_size": 10.0,
+          "alpha_0_1_ccv": 90.0,
+          "alpha_0_05_coverage": 0.0,
+          "alpha_0_05_size": 10.0,
+          "alpha_0_05_ccv": 95.0
+        },
+        "s_unnormalized_aps": {
+          "top1_accuracy": 0.0,
+          "alpha_0_1_coverage": 0.0,
+          "alpha_0_1_size": 10.0,
+          "alpha_0_1_ccv": 90.0,
+          "alpha_0_05_coverage": 0.0,
+          "alpha_0_05_size": 10.0,
+          "alpha_0_05_ccv": 95.0
+        },
+        "s_unnormalized_raps": {
+          "top1_accuracy": 0.0,
+          "alpha_0_1_coverage": 0.0,
+          "alpha_0_1_size": 10.0,
+          "alpha_0_1_ccv": 90.0,
+          "alpha_0_05_coverage": 0.0,
+          "alpha_0_05_size": 10.0,
+          "alpha_0_05_ccv": 95.0
+        }
+      },
+      "failed_methods": {
+        "s_unnormalized": "eurosat_clip instance 0: probability rows do not sum to 1"
+      }
+    },
+    "eurosat_clip_vit_b32": {
+      "slice": "test",
+      "n_instances": 20,
+      "results": {
+        "s_unnormalized_lac": {
+          "top1_accuracy": 0.0,
+          "alpha_0_1_coverage": 0.0,
+          "alpha_0_1_size": 10.0,
+          "alpha_0_1_ccv": 90.0,
+          "alpha_0_05_coverage": 0.0,
+          "alpha_0_05_size": 10.0,
+          "alpha_0_05_ccv": 95.0
+        },
+        "s_unnormalized_aps": {
+          "top1_accuracy": 0.0,
+          "alpha_0_1_coverage": 0.0,
+          "alpha_0_1_size": 10.0,
+          "alpha_0_1_ccv": 90.0,
+          "alpha_0_05_coverage": 0.0,
+          "alpha_0_05_size": 10.0,
+          "alpha_0_05_ccv": 95.0
+        },
+        "s_unnormalized_raps": {
+          "top1_accuracy": 0.0,
+          "alpha_0_1_coverage": 0.0,
+          "alpha_0_1_size": 10.0,
+          "alpha_0_1_ccv": 90.0,
+          "alpha_0_05_coverage": 0.0,
+          "alpha_0_05_size": 10.0,
+          "alpha_0_05_ccv": 95.0
+        }
+      },
+      "failed_methods": {
+        "s_unnormalized": "eurosat_clip instance 0: probability rows do not sum to 1"
+      }
+    }
+  }
+}

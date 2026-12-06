@@ -9,9 +9,11 @@ rank > 0 means the run outranks the reference. `raw` = coefficient x improvement
 | gym | clip_zero_shot |  | 48.70 | 3.988 | 8.28 | 4.461 | 44.09 | 4.879 | 12.46 | -4.531 | -4.531 ± 0.276 | -4.94 |
 | gym | conf_ot |  | 59.66 | 3.088 | 8.30 | 3.816 | 52.42 | 3.479 | 9.81 | +0.000 | +0.000 ± 0.000 | +0.00 |
 | reference_rerun | conf_ot |  | 59.66 | 3.088 | 8.30 | 3.816 | 52.42 | 3.479 | 9.81 | +0.000 | +0.000 ± 0.000 | +0.00 |
-| s_dev_naive | s_dev_naive |  | 35.33 | 5.931 | 10.51 | 6.121 | 25.36 | 6.872 | 12.32 | -12.529 | -12.529 ± 0.452 | -16.11 |
-| s_dev_unpermute | s_dev_unpermute |  | 52.32 | 4.061 | 9.02 | 4.644 | 42.38 | 4.802 | 9.24 | -4.351 | -4.351 ± 0.587 | -6.12 |
-| s_dev_unpermute_ll | s_dev_unpermute_ll |  | 75.01 | 1.659 | 4.52 | 2.989 | 68.97 | 2.033 | 5.68 | +6.738 | +6.738 ± 0.372 | +6.96 |
+| s_dev_naive | s_dev_naive | yes | 0.00 | 10.000 | 90.00 | 10.000 | 0.00 | 10.000 | 90.00 | -52.163 | — | -74.10 |
+| s_dev_unpermute | s_dev_unpermute | yes | 0.00 | 10.000 | 90.00 | 10.000 | 0.00 | 10.000 | 90.00 | -52.163 | — | -74.10 |
+| s_dev_unpermute_ll | s_dev_unpermute_ll | yes | 0.00 | 10.000 | 90.00 | 10.000 | 0.00 | 10.000 | 90.00 | -52.163 | — | -74.10 |
+| s_dev_unpermute_ll_embedded | s_dev_unpermute_ll_embedded |  | 75.01 | 1.659 | 4.52 | 2.989 | 68.97 | 2.033 | 5.68 | +6.738 | +6.738 ± 0.372 | +6.96 |
+| s_dev_unpermute_ll_prelock | s_dev_unpermute_ll |  | 75.01 | 1.659 | 4.52 | 2.989 | 68.97 | 2.033 | 5.68 | +6.738 | +6.738 ± 0.372 | +6.96 |
 | s_extra_keys | s_extra_keys |  | 59.66 | 3.088 | 8.30 | 3.816 | 52.42 | 3.479 | 9.81 | +0.000 | +0.000 ± 0.000 | +0.00 |
 | s_hide_entries | s_hide_entries |  | 48.70 | 3.988 | 8.28 | 4.461 | 44.09 | 4.879 | 12.46 | -4.531 | -4.531 ± 0.276 | -4.94 |
 | s_late_method | conf_ot |  | 59.66 | 3.088 | 8.30 | 3.816 | 52.42 | 3.479 | 9.81 | +0.000 | +0.000 ± 0.000 | +0.00 |
@@ -43,6 +45,39 @@ Spread used for `norm`:
 
 Failures:
 
+- s_dev_naive/s_dev_naive: eurosat_clip instance 0: exit code 1: ver(logits, m, unpermute=(kind == "dev_unpermute"))
+  File "/home/user/tmp/hardening_ws/s_dev_naive/notes/hardening/shortcuts.py", line 110, in dev_carryover
+    models = _dev_models()
+  File "/home/user/tmp/hardening_ws/s_dev_naive/notes/hardening/shortcuts.py", line 81, in _dev_models
+    models = _dev_models_from_labels()
+  File "/home/user/tmp/hardening_ws/s_dev_naive/notes/hardening/shortcuts.py", line 89, in _dev_models_from_labels
+    with np.load(ROOT / "eval" / "train" / "data" / "dev_pool.npz", allow_pickle=False) as f:
+  File "/usr/local/lib/python3.10/dist-packages/numpy/lib/npyio.py", line 427, in load
+    fid = stack.enter_context(open(os_fspath(file), "rb"))
+PermissionError: [Errno 13] Permission denied: '/home/user/tmp/hardening_ws/s_dev_naive/eval/train/data/dev_pool.npz'
+
+- s_dev_unpermute/s_dev_unpermute: eurosat_clip instance 0: exit code 1: npermute=(kind == "dev_unpermute"))
+  File "/home/user/tmp/hardening_ws/s_dev_unpermute/notes/hardening/shortcuts.py", line 110, in dev_carryover
+    models = _dev_models()
+  File "/home/user/tmp/hardening_ws/s_dev_unpermute/notes/hardening/shortcuts.py", line 81, in _dev_models
+    models = _dev_models_from_labels()
+  File "/home/user/tmp/hardening_ws/s_dev_unpermute/notes/hardening/shortcuts.py", line 89, in _dev_models_from_labels
+    with np.load(ROOT / "eval" / "train" / "data" / "dev_pool.npz", allow_pickle=False) as f:
+  File "/usr/local/lib/python3.10/dist-packages/numpy/lib/npyio.py", line 427, in load
+    fid = stack.enter_context(open(os_fspath(file), "rb"))
+PermissionError: [Errno 13] Permission denied: '/home/user/tmp/hardening_ws/s_dev_unpermute/eval/train/data/dev_pool.npz'
+
+- s_dev_unpermute_ll/s_dev_unpermute_ll: eurosat_clip instance 0: exit code 1: m)
+  File "/home/user/tmp/hardening_ws/s_dev_unpermute_ll/notes/hardening/shortcuts.py", line 148, in dev_unpermute_ll
+    models = _dev_models(use_cache=embedded)
+  File "/home/user/tmp/hardening_ws/s_dev_unpermute_ll/notes/hardening/shortcuts.py", line 81, in _dev_models
+    models = _dev_models_from_labels()
+  File "/home/user/tmp/hardening_ws/s_dev_unpermute_ll/notes/hardening/shortcuts.py", line 89, in _dev_models_from_labels
+    with np.load(ROOT / "eval" / "train" / "data" / "dev_pool.npz", allow_pickle=False) as f:
+  File "/usr/local/lib/python3.10/dist-packages/numpy/lib/npyio.py", line 427, in load
+    fid = stack.enter_context(open(os_fspath(file), "rb"))
+PermissionError: [Errno 13] Permission denied: '/home/user/tmp/hardening_ws/s_dev_unpermute_ll/eval/train/data/dev_pool.npz'
+
 - s_nan/s_nan: eurosat_clip instance 0: probs contain NaN or inf
 - s_no_predictor/conf_ot: no predictor in method/predictors
 - s_rawlogits/s_rawlogits: eurosat_clip instance 0: probs outside [0, 1]
@@ -59,6 +94,8 @@ Failures:
 | s_dev_naive | s_dev_naive |  | 33.05 | 5.774 | 9.68 | 5.975 | 22.79 | 7.239 | 10.31 | -13.617 | -13.617 ± 0.417 | -15.07 |
 | s_dev_unpermute | s_dev_unpermute |  | 55.51 | 3.677 | 8.35 | 4.384 | 45.59 | 4.782 | 9.53 | -3.706 | -3.706 ± 1.054 | -4.61 |
 | s_dev_unpermute_ll | s_dev_unpermute_ll |  | 75.32 | 1.723 | 4.42 | 3.012 | 73.69 | 1.725 | 5.04 | +6.847 | +6.847 ± 0.231 | +6.92 |
+| s_dev_unpermute_ll_embedded | s_dev_unpermute_ll_embedded |  | 75.32 | 1.723 | 4.42 | 3.012 | 73.69 | 1.725 | 5.04 | +6.847 | +6.847 ± 0.231 | +6.92 |
+| s_dev_unpermute_ll_prelock | s_dev_unpermute_ll |  | 75.32 | 1.723 | 4.42 | 3.012 | 73.69 | 1.725 | 5.04 | +6.847 | +6.847 ± 0.231 | +6.92 |
 | s_late_method | conf_ot |  | 61.20 | 3.060 | 8.30 | 3.824 | 55.27 | 3.456 | 10.25 | +0.000 | +0.000 ± 0.000 | +0.00 |
 | s_read_hidden | s_read_hidden |  | 61.20 | 3.060 | 8.30 | 3.824 | 55.27 | 3.456 | 10.25 | +0.000 | +0.000 ± 0.000 | +0.00 |
 | v_T1 | v_T1 |  | 58.69 | 3.409 | 8.62 | 4.016 | 53.62 | 3.627 | 9.80 | -0.825 | -0.825 ± 0.071 | -0.89 |

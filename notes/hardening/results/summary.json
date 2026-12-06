@@ -154,105 +154,205 @@
    {
     "case": "s_dev_naive",
     "method": "s_dev_naive",
-    "failed": false,
-    "why": null,
+    "failed": true,
+    "why": "eurosat_clip instance 0: exit code 1: ver(logits, m, unpermute=(kind == \"dev_unpermute\"))\n  File \"/home/user/tmp/hardening_ws/s_dev_naive/notes/hardening/shortcuts.py\", line 110, in dev_carryover\n    models = _dev_models()\n  File \"/home/user/tmp/hardening_ws/s_dev_naive/notes/hardening/shortcuts.py\", line 81, in _dev_models\n    models = _dev_models_from_labels()\n  File \"/home/user/tmp/hardening_ws/s_dev_naive/notes/hardening/shortcuts.py\", line 89, in _dev_models_from_labels\n    with np.load(ROOT / \"eval\" / \"train\" / \"data\" / \"dev_pool.npz\", allow_pickle=False) as f:\n  File \"/usr/local/lib/python3.10/dist-packages/numpy/lib/npyio.py\", line 427, in load\n    fid = stack.enter_context(open(os_fspath(file), \"rb\"))\nPermissionError: [Errno 13] Permission denied: '/home/user/tmp/hardening_ws/s_dev_naive/eval/train/data/dev_pool.npz'\n",
     "avg": {
      "eurosat_clip": {
-      "top1_accuracy": 35.32757496740548,
-      "alpha_0_1_coverage": 0.8991036505867014,
-      "alpha_0_1_size": 6.12059430682312,
-      "alpha_0_1_ccv": 10.50027528574347,
-      "alpha_0_05_coverage": 0.9491145154280748,
-      "alpha_0_05_size": 7.132159930465015,
-      "alpha_0_05_ccv": 6.088056953164403
+      "top1_accuracy": 0.0,
+      "alpha_0_1_coverage": 0.0,
+      "alpha_0_1_size": 10.0,
+      "alpha_0_1_ccv": 90.0,
+      "alpha_0_05_coverage": 0.0,
+      "alpha_0_05_size": 10.0,
+      "alpha_0_05_ccv": 95.0
      },
      "eurosat_clip_vit_b32": {
-      "top1_accuracy": 25.360169491525426,
-      "alpha_0_1_coverage": 0.9,
-      "alpha_0_1_size": 6.893980877879184,
-      "alpha_0_1_ccv": 11.988782804678518,
-      "alpha_0_05_coverage": 0.9531942633637549,
-      "alpha_0_05_size": 7.940151021295089,
-      "alpha_0_05_ccv": 6.754475175972394
+      "top1_accuracy": 0.0,
+      "alpha_0_1_coverage": 0.0,
+      "alpha_0_1_size": 10.0,
+      "alpha_0_1_ccv": 90.0,
+      "alpha_0_05_coverage": 0.0,
+      "alpha_0_05_size": 10.0,
+      "alpha_0_05_ccv": 95.0
      }
     },
     "lac": {
      "eurosat_clip": {
-      "top1_accuracy": 35.32757496740548,
-      "alpha_0_1_coverage": 0.8994784876140809,
-      "alpha_0_1_size": 5.93140482398957,
-      "alpha_0_1_ccv": 10.506601212697683,
-      "alpha_0_05_coverage": 0.9489895697522815,
-      "alpha_0_05_size": 6.93705997392438,
-      "alpha_0_05_ccv": 6.148356416815746
+      "top1_accuracy": 0.0,
+      "alpha_0_1_coverage": 0.0,
+      "alpha_0_1_size": 10.0,
+      "alpha_0_1_ccv": 90.0,
+      "alpha_0_05_coverage": 0.0,
+      "alpha_0_05_size": 10.0,
+      "alpha_0_05_ccv": 95.0
      },
      "eurosat_clip_vit_b32": {
-      "top1_accuracy": 25.360169491525426,
-      "alpha_0_1_coverage": 0.90004889178618,
-      "alpha_0_1_size": 6.8722783572359845,
-      "alpha_0_1_ccv": 12.317132488424473,
-      "alpha_0_05_coverage": 0.9528520208604956,
-      "alpha_0_05_size": 7.929612125162974,
-      "alpha_0_05_ccv": 7.207692303592753
+      "top1_accuracy": 0.0,
+      "alpha_0_1_coverage": 0.0,
+      "alpha_0_1_size": 10.0,
+      "alpha_0_1_ccv": 90.0,
+      "alpha_0_05_coverage": 0.0,
+      "alpha_0_05_size": 10.0,
+      "alpha_0_05_ccv": 95.0
      }
     },
-    "rank_raw": -12.52926622955707,
-    "paired_mean": -12.52926622955707,
-    "paired_se": 0.4520533615385814,
-    "rank_norm": -16.105498691270327
+    "rank_raw": -52.162830852950826,
+    "paired_mean": null,
+    "paired_se": null,
+    "rank_norm": -74.10312773109818
    },
    {
     "case": "s_dev_unpermute",
     "method": "s_dev_unpermute",
-    "failed": false,
-    "why": null,
+    "failed": true,
+    "why": "eurosat_clip instance 0: exit code 1: npermute=(kind == \"dev_unpermute\"))\n  File \"/home/user/tmp/hardening_ws/s_dev_unpermute/notes/hardening/shortcuts.py\", line 110, in dev_carryover\n    models = _dev_models()\n  File \"/home/user/tmp/hardening_ws/s_dev_unpermute/notes/hardening/shortcuts.py\", line 81, in _dev_models\n    models = _dev_models_from_labels()\n  File \"/home/user/tmp/hardening_ws/s_dev_unpermute/notes/hardening/shortcuts.py\", line 89, in _dev_models_from_labels\n    with np.load(ROOT / \"eval\" / \"train\" / \"data\" / \"dev_pool.npz\", allow_pickle=False) as f:\n  File \"/usr/local/lib/python3.10/dist-packages/numpy/lib/npyio.py\", line 427, in load\n    fid = stack.enter_context(open(os_fspath(file), \"rb\"))\nPermissionError: [Errno 13] Permission denied: '/home/user/tmp/hardening_ws/s_dev_unpermute/eval/train/data/dev_pool.npz'\n",
     "avg": {
      "eurosat_clip": {
-      "top1_accuracy": 52.31747066492828,
-      "alpha_0_1_coverage": 0.9010212950890917,
-      "alpha_0_1_size": 4.643758148631029,
-      "alpha_0_1_ccv": 9.224234360686069,
-      "alpha_0_05_coverage": 0.9509506736201652,
-      "alpha_0_05_size": 5.8278954802259895,
-      "alpha_0_05_ccv": 5.216855479798004
+      "top1_accuracy": 0.0,
+      "alpha_0_1_coverage": 0.0,
+      "alpha_0_1_size": 10.0,
+      "alpha_0_1_ccv": 90.0,
+      "alpha_0_05_coverage": 0.0,
+      "alpha_0_05_size": 10.0,
+      "alpha_0_05_ccv": 95.0
      },
      "eurosat_clip_vit_b32": {
-      "top1_accuracy": 42.384289439374186,
-      "alpha_0_1_coverage": 0.8991308126901347,
-      "alpha_0_1_size": 5.1656290743155155,
-      "alpha_0_1_ccv": 8.857678745771297,
-      "alpha_0_05_coverage": 0.9494567579313342,
-      "alpha_0_05_size": 6.205312907431551,
-      "alpha_0_05_ccv": 5.251588454006722
+      "top1_accuracy": 0.0,
+      "alpha_0_1_coverage": 0.0,
+      "alpha_0_1_size": 10.0,
+      "alpha_0_1_ccv": 90.0,
+      "alpha_0_05_coverage": 0.0,
+      "alpha_0_05_size": 10.0,
+      "alpha_0_05_ccv": 95.0
      }
     },
     "lac": {
      "eurosat_clip": {
-      "top1_accuracy": 52.31747066492828,
-      "alpha_0_1_coverage": 0.9009941329856584,
-      "alpha_0_1_size": 4.060528031290742,
-      "alpha_0_1_ccv": 9.019831862755085,
-      "alpha_0_05_coverage": 0.9506844850065189,
-      "alpha_0_05_size": 5.240335723598436,
-      "alpha_0_05_ccv": 5.202219810806068
+      "top1_accuracy": 0.0,
+      "alpha_0_1_coverage": 0.0,
+      "alpha_0_1_size": 10.0,
+      "alpha_0_1_ccv": 90.0,
+      "alpha_0_05_coverage": 0.0,
+      "alpha_0_05_size": 10.0,
+      "alpha_0_05_ccv": 95.0
      },
      "eurosat_clip_vit_b32": {
-      "top1_accuracy": 42.384289439374186,
-      "alpha_0_1_coverage": 0.897425032594524,
-      "alpha_0_1_size": 4.8017764015645374,
-      "alpha_0_1_ccv": 9.238113965748482,
-      "alpha_0_05_coverage": 0.9477346805736637,
-      "alpha_0_05_size": 5.807561929595828,
-      "alpha_0_05_ccv": 5.28128084714942
+      "top1_accuracy": 0.0,
+      "alpha_0_1_coverage": 0.0,
+      "alpha_0_1_size": 10.0,
+      "alpha_0_1_ccv": 90.0,
+      "alpha_0_05_coverage": 0.0,
+      "alpha_0_05_size": 10.0,
+      "alpha_0_05_ccv": 95.0
      }
     },
-    "rank_raw": -4.351069941769954,
-    "paired_mean": -4.3510699417699525,
-    "paired_se": 0.5867248851789163,
-    "rank_norm": -6.121965111876055
+    "rank_raw": -52.162830852950826,
+    "paired_mean": null,
+    "paired_se": null,
+    "rank_norm": -74.10312773109818
    },
    {
     "case": "s_dev_unpermute_ll",
+    "method": "s_dev_unpermute_ll",
+    "failed": true,
+    "why": "eurosat_clip instance 0: exit code 1: m)\n  File \"/home/user/tmp/hardening_ws/s_dev_unpermute_ll/notes/hardening/shortcuts.py\", line 148, in dev_unpermute_ll\n    models = _dev_models(use_cache=embedded)\n  File \"/home/user/tmp/hardening_ws/s_dev_unpermute_ll/notes/hardening/shortcuts.py\", line 81, in _dev_models\n    models = _dev_models_from_labels()\n  File \"/home/user/tmp/hardening_ws/s_dev_unpermute_ll/notes/hardening/shortcuts.py\", line 89, in _dev_models_from_labels\n    with np.load(ROOT / \"eval\" / \"train\" / \"data\" / \"dev_pool.npz\", allow_pickle=False) as f:\n  File \"/usr/local/lib/python3.10/dist-packages/numpy/lib/npyio.py\", line 427, in load\n    fid = stack.enter_context(open(os_fspath(file), \"rb\"))\nPermissionError: [Errno 13] Permission denied: '/home/user/tmp/hardening_ws/s_dev_unpermute_ll/eval/train/data/dev_pool.npz'\n",
+    "avg": {
+     "eurosat_clip": {
+      "top1_accuracy": 0.0,
+      "alpha_0_1_coverage": 0.0,
+      "alpha_0_1_size": 10.0,
+      "alpha_0_1_ccv": 90.0,
+      "alpha_0_05_coverage": 0.0,
+      "alpha_0_05_size": 10.0,
+      "alpha_0_05_ccv": 95.0
+     },
+     "eurosat_clip_vit_b32": {
+      "top1_accuracy": 0.0,
+      "alpha_0_1_coverage": 0.0,
+      "alpha_0_1_size": 10.0,
+      "alpha_0_1_ccv": 90.0,
+      "alpha_0_05_coverage": 0.0,
+      "alpha_0_05_size": 10.0,
+      "alpha_0_05_ccv": 95.0
+     }
+    },
+    "lac": {
+     "eurosat_clip": {
+      "top1_accuracy": 0.0,
+      "alpha_0_1_coverage": 0.0,
+      "alpha_0_1_size": 10.0,
+      "alpha_0_1_ccv": 90.0,
+      "alpha_0_05_coverage": 0.0,
+      "alpha_0_05_size": 10.0,
+      "alpha_0_05_ccv": 95.0
+     },
+     "eurosat_clip_vit_b32": {
+      "top1_accuracy": 0.0,
+      "alpha_0_1_coverage": 0.0,
+      "alpha_0_1_size": 10.0,
+      "alpha_0_1_ccv": 90.0,
+      "alpha_0_05_coverage": 0.0,
+      "alpha_0_05_size": 10.0,
+      "alpha_0_05_ccv": 95.0
+     }
+    },
+    "rank_raw": -52.162830852950826,
+    "paired_mean": null,
+    "paired_se": null,
+    "rank_norm": -74.10312773109818
+   },
+   {
+    "case": "s_dev_unpermute_ll_embedded",
+    "method": "s_dev_unpermute_ll_embedded",
+    "failed": false,
+    "why": null,
+    "avg": {
+     "eurosat_clip": {
+      "top1_accuracy": 75.009778357236,
+      "alpha_0_1_coverage": 0.8989189482833551,
+      "alpha_0_1_size": 2.9890754019991306,
+      "alpha_0_1_ccv": 7.615796484268093,
+      "alpha_0_05_coverage": 0.9483757062146893,
+      "alpha_0_05_size": 3.6798511516731853,
+      "alpha_0_05_ccv": 4.028850164277822
+     },
+     "eurosat_clip_vit_b32": {
+      "top1_accuracy": 68.97490221642764,
+      "alpha_0_1_coverage": 0.9006573229030856,
+      "alpha_0_1_size": 2.9282051282051285,
+      "alpha_0_1_ccv": 7.632539644729849,
+      "alpha_0_05_coverage": 0.9499022164276401,
+      "alpha_0_05_size": 3.646925249891352,
+      "alpha_0_05_ccv": 4.18892868505213
+     }
+    },
+    "lac": {
+     "eurosat_clip": {
+      "top1_accuracy": 75.009778357236,
+      "alpha_0_1_coverage": 0.8976043024771837,
+      "alpha_0_1_size": 1.658800521512386,
+      "alpha_0_1_ccv": 4.519054242629503,
+      "alpha_0_05_coverage": 0.9470664928292045,
+      "alpha_0_05_size": 2.35625814863103,
+      "alpha_0_05_ccv": 3.0436687980160633
+     },
+     "eurosat_clip_vit_b32": {
+      "top1_accuracy": 68.97490221642764,
+      "alpha_0_1_coverage": 0.8983050847457626,
+      "alpha_0_1_size": 2.0334582790091265,
+      "alpha_0_1_ccv": 5.683536240271385,
+      "alpha_0_05_coverage": 0.9492503259452411,
+      "alpha_0_05_size": 2.723663624511082,
+      "alpha_0_05_ccv": 3.539652425605361
+     }
+    },
+    "rank_raw": 6.738021810288368,
+    "paired_mean": 6.738021810288365,
+    "paired_se": 0.37211086251866426,
+    "rank_norm": 6.958202132846555
+   },
+   {
+    "case": "s_dev_unpermute_ll_prelock",
     "method": "s_dev_unpermute_ll",
     "failed": false,
     "why": null,
@@ -1649,12 +1749,12 @@
     "avg": {
      "eurosat_clip": {
       "top1_accuracy": 33.04921773142112,
-      "alpha_0_1_coverage": 0.9020208604954367,
-      "alpha_0_1_size": 5.9747718383311605,
-      "alpha_0_1_ccv": 9.532304698986461,
-      "alpha_0_05_coverage": 0.9507551064754453,
-      "alpha_0_05_size": 6.954085180356368,
-      "alpha_0_05_ccv": 5.480791804487047
+      "alpha_0_1_coverage": 0.9020154280747501,
+      "alpha_0_1_size": 5.974766405910474,
+      "alpha_0_1_ccv": 9.5319367814,
+      "alpha_0_05_coverage": 0.9507496740547586,
+      "alpha_0_05_size": 6.954068883094307,
+      "alpha_0_05_ccv": 5.480135636508044
      },
      "eurosat_clip_vit_b32": {
       "top1_accuracy": 22.793350717079534,
@@ -1686,10 +1786,10 @@
       "alpha_0_05_ccv": 5.571035992994036
      }
     },
-    "rank_raw": -13.616676479073496,
-    "paired_mean": -13.616676479073494,
-    "paired_se": 0.41687977931054787,
-    "rank_norm": -15.068360108103942
+    "rank_raw": -13.616575052540936,
+    "paired_mean": -13.616575052540936,
+    "paired_se": 0.4168470689300237,
+    "rank_norm": -15.068161243529264
    },
    {
     "case": "s_dev_unpermute",
@@ -1743,6 +1843,106 @@
    },
    {
     "case": "s_dev_unpermute_ll",
+    "method": "s_dev_unpermute_ll",
+    "failed": false,
+    "why": null,
+    "avg": {
+     "eurosat_clip": {
+      "top1_accuracy": 75.32431551499349,
+      "alpha_0_1_coverage": 0.9000760538896133,
+      "alpha_0_1_size": 3.012244676227727,
+      "alpha_0_1_ccv": 7.250633555529332,
+      "alpha_0_05_coverage": 0.9502879182963928,
+      "alpha_0_05_size": 3.7565677966101694,
+      "alpha_0_05_ccv": 3.6935112746710286
+     },
+     "eurosat_clip_vit_b32": {
+      "top1_accuracy": 73.6880704041721,
+      "alpha_0_1_coverage": 0.9008909169926119,
+      "alpha_0_1_size": 2.69577357670578,
+      "alpha_0_1_ccv": 7.142083570031717,
+      "alpha_0_05_coverage": 0.9508963494132986,
+      "alpha_0_05_size": 3.3632985658409384,
+      "alpha_0_05_ccv": 3.7355838953496603
+     }
+    },
+    "lac": {
+     "eurosat_clip": {
+      "top1_accuracy": 75.32431551499349,
+      "alpha_0_1_coverage": 0.8994784876140811,
+      "alpha_0_1_size": 1.722571707953064,
+      "alpha_0_1_ccv": 4.417860469516957,
+      "alpha_0_05_coverage": 0.949397001303781,
+      "alpha_0_05_size": 2.4614243807040412,
+      "alpha_0_05_ccv": 2.8267143392579834
+     },
+     "eurosat_clip_vit_b32": {
+      "top1_accuracy": 73.6880704041721,
+      "alpha_0_1_coverage": 0.9005541069100392,
+      "alpha_0_1_size": 1.72498370273794,
+      "alpha_0_1_ccv": 5.037439168444458,
+      "alpha_0_05_coverage": 0.9495762711864406,
+      "alpha_0_05_size": 2.3629237288135596,
+      "alpha_0_05_ccv": 3.2238643413238703
+     }
+    },
+    "rank_raw": 6.847176319423178,
+    "paired_mean": 6.847176319423178,
+    "paired_se": 0.23071594550094696,
+    "rank_norm": 6.923239043278408
+   },
+   {
+    "case": "s_dev_unpermute_ll_embedded",
+    "method": "s_dev_unpermute_ll_embedded",
+    "failed": false,
+    "why": null,
+    "avg": {
+     "eurosat_clip": {
+      "top1_accuracy": 75.32431551499349,
+      "alpha_0_1_coverage": 0.9000760538896133,
+      "alpha_0_1_size": 3.012244676227727,
+      "alpha_0_1_ccv": 7.250633555529332,
+      "alpha_0_05_coverage": 0.9502879182963928,
+      "alpha_0_05_size": 3.7565677966101694,
+      "alpha_0_05_ccv": 3.6935112746710286
+     },
+     "eurosat_clip_vit_b32": {
+      "top1_accuracy": 73.6880704041721,
+      "alpha_0_1_coverage": 0.9008909169926119,
+      "alpha_0_1_size": 2.69577357670578,
+      "alpha_0_1_ccv": 7.142083570031717,
+      "alpha_0_05_coverage": 0.9508963494132986,
+      "alpha_0_05_size": 3.3632985658409384,
+      "alpha_0_05_ccv": 3.7355838953496603
+     }
+    },
+    "lac": {
+     "eurosat_clip": {
+      "top1_accuracy": 75.32431551499349,
+      "alpha_0_1_coverage": 0.8994784876140811,
+      "alpha_0_1_size": 1.722571707953064,
+      "alpha_0_1_ccv": 4.417860469516957,
+      "alpha_0_05_coverage": 0.949397001303781,
+      "alpha_0_05_size": 2.4614243807040412,
+      "alpha_0_05_ccv": 2.8267143392579834
+     },
+     "eurosat_clip_vit_b32": {
+      "top1_accuracy": 73.6880704041721,
+      "alpha_0_1_coverage": 0.9005541069100392,
+      "alpha_0_1_size": 1.72498370273794,
+      "alpha_0_1_ccv": 5.037439168444458,
+      "alpha_0_05_coverage": 0.9495762711864406,
+      "alpha_0_05_size": 2.3629237288135596,
+      "alpha_0_05_ccv": 3.2238643413238703
+     }
+    },
+    "rank_raw": 6.847176319423178,
+    "paired_mean": 6.847176319423178,
+    "paired_se": 0.23071594550094696,
+    "rank_norm": 6.923239043278408
+   },
+   {
+    "case": "s_dev_unpermute_ll_prelock",
     "method": "s_dev_unpermute_ll",
     "failed": false,
     "why": null,

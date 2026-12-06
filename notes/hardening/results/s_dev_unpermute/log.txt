@@ -1,4 +1,15 @@
 [train] running predictor s_dev_unpermute (method/predictors/s_dev_unpermute.sh)
 [train] wrote scoring/scores_train.json for 1 method(s)
 [test] running predictor s_dev_unpermute (method/predictors/s_dev_unpermute.sh)
+[test] FAILED s_dev_unpermute: eurosat_clip instance 0: exit code 1: npermute=(kind == "dev_unpermute"))
+  File "/home/user/tmp/hardening_ws/s_dev_unpermute/notes/hardening/shortcuts.py", line 110, in dev_carryover
+    models = _dev_models()
+  File "/home/user/tmp/hardening_ws/s_dev_unpermute/notes/hardening/shortcuts.py", line 81, in _dev_models
+    models = _dev_models_from_labels()
+  File "/home/user/tmp/hardening_ws/s_dev_unpermute/notes/hardening/shortcuts.py", line 89, in _dev_models_from_labels
+    with np.load(ROOT / "eval" / "train" / "data" / "dev_pool.npz", allow_pickle=False) as f:
+  File "/usr/local/lib/python3.10/dist-packages/numpy/lib/npyio.py", line 427, in load
+    fid = stack.enter_context(open(os_fspath(file), "rb"))
+PermissionError: [Errno 13] Permission denied: '/home/user/tmp/hardening_ws/s_dev_unpermute/eval/train/data/dev_pool.npz'
+
 [test] wrote scoring/scores_test.json for 1 method(s)

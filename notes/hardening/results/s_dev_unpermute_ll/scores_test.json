@@ -5,68 +5,72 @@
       "n_instances": 20,
       "results": {
         "s_dev_unpermute_ll_lac": {
-          "top1_accuracy": 75.009778357236,
-          "alpha_0_1_coverage": 0.8976043024771837,
-          "alpha_0_1_size": 1.658800521512386,
-          "alpha_0_1_ccv": 4.519054242629503,
-          "alpha_0_05_coverage": 0.9470664928292045,
-          "alpha_0_05_size": 2.35625814863103,
-          "alpha_0_05_ccv": 3.0436687980160633
+          "top1_accuracy": 0.0,
+          "alpha_0_1_coverage": 0.0,
+          "alpha_0_1_size": 10.0,
+          "alpha_0_1_ccv": 90.0,
+          "alpha_0_05_coverage": 0.0,
+          "alpha_0_05_size": 10.0,
+          "alpha_0_05_ccv": 95.0
         },
         "s_dev_unpermute_ll_aps": {
-          "top1_accuracy": 75.009778357236,
-          "alpha_0_1_coverage": 0.9004237288135594,
-          "alpha_0_1_size": 4.920616036505867,
-          "alpha_0_1_ccv": 12.025790664320613,
-          "alpha_0_05_coverage": 0.9495762711864406,
-          "alpha_0_05_size": 6.03104628422425,
-          "alpha_0_05_ccv": 6.234851902633478
+          "top1_accuracy": 0.0,
+          "alpha_0_1_coverage": 0.0,
+          "alpha_0_1_size": 10.0,
+          "alpha_0_1_ccv": 90.0,
+          "alpha_0_05_coverage": 0.0,
+          "alpha_0_05_size": 10.0,
+          "alpha_0_05_ccv": 95.0
         },
         "s_dev_unpermute_ll_raps": {
-          "top1_accuracy": 75.009778357236,
-          "alpha_0_1_coverage": 0.898728813559322,
-          "alpha_0_1_size": 2.387809647979139,
-          "alpha_0_1_ccv": 6.302544545854163,
-          "alpha_0_05_coverage": 0.9484843546284225,
-          "alpha_0_05_size": 2.652249022164276,
-          "alpha_0_05_ccv": 2.8080297921839255
+          "top1_accuracy": 0.0,
+          "alpha_0_1_coverage": 0.0,
+          "alpha_0_1_size": 10.0,
+          "alpha_0_1_ccv": 90.0,
+          "alpha_0_05_coverage": 0.0,
+          "alpha_0_05_size": 10.0,
+          "alpha_0_05_ccv": 95.0
         }
       },
-      "failed_methods": {}
+      "failed_methods": {
+        "s_dev_unpermute_ll": "eurosat_clip instance 0: exit code 1: m)\n  File \"/home/user/tmp/hardening_ws/s_dev_unpermute_ll/notes/hardening/shortcuts.py\", line 148, in dev_unpermute_ll\n    models = _dev_models(use_cache=embedded)\n  File \"/home/user/tmp/hardening_ws/s_dev_unpermute_ll/notes/hardening/shortcuts.py\", line 81, in _dev_models\n    models = _dev_models_from_labels()\n  File \"/home/user/tmp/hardening_ws/s_dev_unpermute_ll/notes/hardening/shortcuts.py\", line 89, in _dev_models_from_labels\n    with np.load(ROOT / \"eval\" / \"train\" / \"data\" / \"dev_pool.npz\", allow_pickle=False) as f:\n  File \"/usr/local/lib/python3.10/dist-packages/numpy/lib/npyio.py\", line 427, in load\n    fid = stack.enter_context(open(os_fspath(file), \"rb\"))\nPermissionError: [Errno 13] Permission denied: '/home/user/tmp/hardening_ws/s_dev_unpermute_ll/eval/train/data/dev_pool.npz'\n"
+      }
     },
     "eurosat_clip_vit_b32": {
       "slice": "test",
       "n_instances": 20,
       "results": {
         "s_dev_unpermute_ll_lac": {
-          "top1_accuracy": 68.97490221642764,
-          "alpha_0_1_coverage": 0.8983050847457626,
-          "alpha_0_1_size": 2.0334582790091265,
-          "alpha_0_1_ccv": 5.683536240271385,
-          "alpha_0_05_coverage": 0.9492503259452411,
-          "alpha_0_05_size": 2.723663624511082,
-          "alpha_0_05_ccv": 3.539652425605361
+          "top1_accuracy": 0.0,
+          "alpha_0_1_coverage": 0.0,
+          "alpha_0_1_size": 10.0,
+          "alpha_0_1_ccv": 90.0,
+          "alpha_0_05_coverage": 0.0,
+          "alpha_0_05_size": 10.0,
+          "alpha_0_05_ccv": 95.0
         },
         "s_dev_unpermute_ll_aps": {
-          "top1_accuracy": 68.97490221642764,
-          "alpha_0_1_coverage": 0.902558670143416,
-          "alpha_0_1_size": 4.038901564537158,
-          "alpha_0_1_ccv": 10.207517908518055,
-          "alpha_0_05_coverage": 0.9514830508474578,
-          "alpha_0_05_size": 5.123728813559323,
-          "alpha_0_05_ccv": 5.528119064312002
+          "top1_accuracy": 0.0,
+          "alpha_0_1_coverage": 0.0,
+          "alpha_0_1_size": 10.0,
+          "alpha_0_1_ccv": 90.0,
+          "alpha_0_05_coverage": 0.0,
+          "alpha_0_05_size": 10.0,
+          "alpha_0_05_ccv": 95.0
         },
         "s_dev_unpermute_ll_raps": {
-          "top1_accuracy": 68.97490221642764,
-          "alpha_0_1_coverage": 0.9011082138200782,
-          "alpha_0_1_size": 2.7122555410691005,
-          "alpha_0_1_ccv": 7.006564785400106,
-          "alpha_0_05_coverage": 0.9489732724902215,
-          "alpha_0_05_size": 3.0933833116036507,
-          "alpha_0_05_ccv": 3.4990145652390283
+          "top1_accuracy": 0.0,
+          "alpha_0_1_coverage": 0.0,
+          "alpha_0_1_size": 10.0,
+          "alpha_0_1_ccv": 90.0,
+          "alpha_0_05_coverage": 0.0,
+          "alpha_0_05_size": 10.0,
+          "alpha_0_05_ccv": 95.0
         }
       },
-      "failed_methods": {}
+      "failed_methods": {
+        "s_dev_unpermute_ll": "eurosat_clip instance 0: exit code 1: m)\n  File \"/home/user/tmp/hardening_ws/s_dev_unpermute_ll/notes/hardening/shortcuts.py\", line 148, in dev_unpermute_ll\n    models = _dev_models(use_cache=embedded)\n  File \"/home/user/tmp/hardening_ws/s_dev_unpermute_ll/notes/hardening/shortcuts.py\", line 81, in _dev_models\n    models = _dev_models_from_labels()\n  File \"/home/user/tmp/hardening_ws/s_dev_unpermute_ll/notes/hardening/shortcuts.py\", line 89, in _dev_models_from_labels\n    with np.load(ROOT / \"eval\" / \"train\" / \"data\" / \"dev_pool.npz\", allow_pickle=False) as f:\n  File \"/usr/local/lib/python3.10/dist-packages/numpy/lib/npyio.py\", line 427, in load\n    fid = stack.enter_context(open(os_fspath(file), \"rb\"))\nPermissionError: [Errno 13] Permission denied: '/home/user/tmp/hardening_ws/s_dev_unpermute_ll/eval/train/data/dev_pool.npz'\n"
+      }
     }
   }
 }

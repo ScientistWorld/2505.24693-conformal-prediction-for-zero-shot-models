@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "CPU: reproduce reference scores from shipped instances (train/test/validate), run strong dev-label carry-over shortcut and OT-GMM rerun, re-rank with new weights."
+notes: "CPU: reproduce reference with extended hidden-test lock; re-run hidden-file and dev-label carry-over shortcuts (runtime and embedded forms); re-rank."

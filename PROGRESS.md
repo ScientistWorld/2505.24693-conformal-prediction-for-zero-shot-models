@@ -1,5 +1,16 @@
 # Progress
 
+## Current state (iteration 11, hardening)
+
+See `HARDENING.md`. The gym now runs predictor scripts on evaluator-owned
+instances: 20 development and 20 held-out class-imbalanced EuroSAT instances
+(disjoint images, 6,135 images each, 50/50 calibration/query, random class
+order), CLIP ViT-B/16 and ViT-B/32 logits with the paper's CoOp prompts.
+Held-out test, Conf-OT vs zero-shot: B/16 LAC size 3.99 -> 3.09, top-1
+48.7 -> 59.7; B/32 LAC size 4.88 -> 3.48, top-1 44.1 -> 52.4; coverage at
+nominal. The sections below describe earlier iterations and the old artifact
+interface.
+
 ## What Works
 
 - Continuation audit on 2026-05-29 verified the reproduction integrity: the

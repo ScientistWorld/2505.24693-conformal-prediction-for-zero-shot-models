@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-12-06] - core_claim_plus (hardening)
+- Rebuilt the gym around evaluator-owned hidden instances: methods are predictor scripts run on held-out EuroSAT images (disjoint from development), given only logits and the calibration label marginal; the evaluator does split conformal prediction and scores everything.
+- Paper prompts restored, CCV is the paper's class mean, instances are class-imbalanced so the label-marginal prior matters; weights favour set size.
+- Conf-OT reproduces the paper's direction on both backbones (LAC size -23% B/16, -29% B/32 at nominal coverage); weaker variants rank below, a label-free OT-GMM variant ranks above by ~10 paired SE. See HARDENING.md.
+
 ### [2026-05-29 02:47] - core_claim_plus
 - Final verification found no critical issues and kept the milestone at `core_claim_plus`.
 - Confirmed URL portability, method/eval separation, scoring structure, and method-agnostic documentation.

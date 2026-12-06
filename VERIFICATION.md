@@ -1,5 +1,8 @@
 # Verification Report
 
+> Superseded in part by `HARDENING.md` (iteration 11): the evaluator, data and
+> interface described below were replaced. The milestone assessment still holds.
+
 ## Initial Assessment
 The workspace started at milestone `core_claim_plus`. The claimed milestone is justified: the method implementation runs the paper's Conf-OT adaptation over saved zero-shot CLIP logits, and the scored artifacts show the expected benefit on EuroSAT with two CLIP backbones while maintaining conformal coverage near the nominal targets.
 

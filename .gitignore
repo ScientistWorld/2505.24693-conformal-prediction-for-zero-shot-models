@@ -230,3 +230,7 @@ tmp/
 protocol.md
 *.egg-info
 core.[0-9]*
+
+# Gym instance data: small, generated once by scripts/prepare_data.sh, must ship.
+!eval/train/data/*.npz
+!eval/test/data/*.npz

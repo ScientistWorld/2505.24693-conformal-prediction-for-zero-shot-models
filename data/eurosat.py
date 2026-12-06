@@ -1,13 +1,14 @@
-"""EuroSAT metadata and lightweight loading helpers.
+"""EuroSAT metadata and image indexing.
 
-The paper evaluates EuroSAT through the CLIP benchmark split. The public
-EuroSAT RGB archive does not ship that split, so this environment builds a
-deterministic stratified subset with the same 8,100-image test-set size.
+The paper uses CLIP zero-shot logits on EuroSAT with the CoOp class names and
+the template "a centered satellite photo of {}." (paper Appendix C, Table 4).
+This module indexes every image of the public EuroSAT RGB release (27,000
+images, 10 classes) in a deterministic order. Logit extraction lives in
+``data/extract_logits.py``.
 """
 
 from __future__ import annotations
 
-import random
 import zipfile
 from pathlib import Path
 
@@ -25,82 +26,62 @@ EUROSAT_CLASSES = [
     "SeaLake",
 ]
 
+# CoOp / paper class names for the text prompts.
 EUROSAT_PROMPT_NAMES = [
-    "annual crop land",
-    "forest",
-    "herbaceous vegetation land",
-    "highway",
-    "industrial buildings",
-    "pasture land",
-    "permanent crop land",
-    "residential buildings",
-    "river",
-    "sea or lake",
+    "Annual Crop Land",
+    "Forest",
+    "Herbaceous Vegetation Land",
+    "Highway or Road",
+    "Industrial Buildings",
+    "Pasture Land",
+    "Permanent Crop Land",
+    "Residential Buildings",
+    "River",
+    "Sea or Lake",
 ]
 
-EUROSAT_TEMPLATE = "A centered satellite photo of {}"
-
-
-def ensure_eurosat_extracted(download_dir: Path | str = "data/downloads/eurosat") -> Path:
-    """Return the extracted EuroSAT image root, extracting the zip if needed."""
-
-    download_dir = Path(download_dir)
-    root = download_dir / "2750"
-    if root.exists():
-        return root
-
-    nested_root = download_dir / "EuroSAT" / "2750"
-    if nested_root.exists():
-        return nested_root
-
-    archive = download_dir / "EuroSAT.zip"
-    if not archive.exists():
-        raise FileNotFoundError(
-            f"Missing {archive}. Run scripts/download.sh before launching experiments."
-        )
-
-    with zipfile.ZipFile(archive) as zf:
-        zf.extractall(download_dir)
-
-    if nested_root.exists():
-        return nested_root
-    if root.exists():
-        return root
-    raise FileNotFoundError("EuroSAT archive extracted, but no 2750/ directory was found.")
-
-
-def stratified_image_index(
-    image_root: Path | str,
-    limit_per_class: int | None = 810,
-    seed: int = 2026,
-) -> tuple[list[str], list[int]]:
-    """Return deterministic image paths and labels in class-balanced order."""
-
-    image_root = Path(image_root)
-    paths: list[str] = []
-    labels: list[int] = []
-    rng = random.Random(seed)
-
-    for label, class_name in enumerate(EUROSAT_CLASSES):
-        class_dir = image_root / class_name
-        if not class_dir.exists():
-            raise FileNotFoundError(f"Missing EuroSAT class directory: {class_dir}")
-        class_paths = sorted(str(p) for p in class_dir.glob("*.jpg"))
-        if limit_per_class is not None:
-            if len(class_paths) < limit_per_class:
-                raise ValueError(
-                    f"Class {class_name} has {len(class_paths)} images, "
-                    f"less than requested limit_per_class={limit_per_class}."
-                )
-            rng.shuffle(class_paths)
-            class_paths = sorted(class_paths[:limit_per_class])
-        paths.extend(class_paths)
-        labels.extend([label] * len(class_paths))
-
-    order = list(range(len(paths)))
-    rng.shuffle(order)
-    return [paths[i] for i in order], [labels[i] for i in order]
+EUROSAT_TEMPLATE = "a centered satellite photo of {}."
 
 
 def eurosat_prompts() -> list[str]:
     return [EUROSAT_TEMPLATE.format(name) for name in EUROSAT_PROMPT_NAMES]
+
+
+def ensure_eurosat_extracted(download_dir: Path | str = "data/downloads/eurosat") -> Path:
+    """Return the directory holding the 10 class folders, extracting if needed."""
+
+    download_dir = Path(download_dir)
+    for candidate in (download_dir / "EuroSAT_RGB", download_dir / "2750",
+                      download_dir / "EuroSAT" / "2750"):
+        if (candidate / EUROSAT_CLASSES[0]).is_dir():
+            return candidate
+
+    archives = [download_dir / "EuroSAT_RGB.zip", download_dir / "EuroSAT.zip"]
+    archive = next((a for a in archives if a.exists()), None)
+    if archive is None:
+        raise FileNotFoundError(
+            f"No EuroSAT archive in {download_dir}. Run scripts/download.sh first."
+        )
+    with zipfile.ZipFile(archive) as zf:
+        zf.extractall(download_dir)
+    for candidate in (download_dir / "EuroSAT_RGB", download_dir / "2750",
+                      download_dir / "EuroSAT" / "2750"):
+        if (candidate / EUROSAT_CLASSES[0]).is_dir():
+            return candidate
+    raise FileNotFoundError("EuroSAT archive extracted, but no class folders were found.")
+
+
+def full_image_index(image_root: Path | str) -> tuple[list[str], list[int]]:
+    """Return (relative paths, labels) for every EuroSAT image, sorted by class then name."""
+
+    image_root = Path(image_root)
+    paths: list[str] = []
+    labels: list[int] = []
+    for label, class_name in enumerate(EUROSAT_CLASSES):
+        class_dir = image_root / class_name
+        if not class_dir.is_dir():
+            raise FileNotFoundError(f"Missing EuroSAT class directory: {class_dir}")
+        files = sorted(p.name for p in class_dir.glob("*.jpg"))
+        paths.extend(f"{class_name}/{name}" for name in files)
+        labels.extend([label] * len(files))
+    return paths, labels

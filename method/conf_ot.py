@@ -1,9 +1,12 @@
-"""Conf-OT transductive transport from the paper.
+"""Conf-OT transductive transport (paper Algorithm 1, Block 1).
 
-Inputs are zero-shot logits for calibration and query examples. The algorithm
-uses the calibration label marginal as the target class marginal, then applies
-Sinkhorn scaling to the exponentiated logit matrix before column-normalizing
-the resulting soft codes for conformal prediction.
+Inputs are the zero-shot logits of all calibration and query examples and the
+label marginal observed on the calibration labels. The exponentiated logit
+matrix is rescaled with Sinkhorn-Knopp so its row (class) marginal matches the
+calibration label marginal and its column (sample) marginal is uniform; the
+resulting codes are column-normalised into per-example class probabilities.
+Block 2 (split conformal prediction on these probabilities) is done by the
+evaluator.
 """
 
 from __future__ import annotations
@@ -19,8 +22,7 @@ def softmax(logits: np.ndarray, axis: int = 1) -> np.ndarray:
 
 def conf_ot_probs(
     logits: np.ndarray,
-    calibration_labels: np.ndarray,
-    calibration_indices: np.ndarray,
+    class_marginal: np.ndarray,
     tau: float = 1.0,
     iterations: int = 3,
     eps: float = 1e-12,
@@ -30,37 +32,32 @@ def conf_ot_probs(
     Parameters
     ----------
     logits:
-        Array with shape ``(num_examples, num_classes)``.
-    calibration_labels:
-        Ground-truth labels for all examples. Only labels at
-        ``calibration_indices`` are used to estimate the class marginal.
-    calibration_indices:
-        Indices of the calibration examples in ``logits``.
+        ``(num_examples, num_classes)`` zero-shot logits of calibration and
+        query examples together (the matrix S of Eq. 5, transposed).
+    class_marginal:
+        ``(num_classes,)`` label marginal m measured on the calibration labels.
     tau:
-        Entropic temperature used before Sinkhorn scaling.
+        Entropic temperature (paper: 1).
     iterations:
-        Number of Sinkhorn updates. The paper uses T=3.
+        Sinkhorn iterations T (paper: 3).
     """
 
     logits = np.asarray(logits, dtype=np.float64)
-    calibration_labels = np.asarray(calibration_labels, dtype=np.int64)
-    calibration_indices = np.asarray(calibration_indices, dtype=np.int64)
-    n_examples, n_classes = logits.shape
+    m = np.asarray(class_marginal, dtype=np.float64)
+    m = m / m.sum()
+    n_examples, _ = logits.shape
+    u = np.full(n_examples, 1.0 / n_examples)
 
-    counts = np.bincount(calibration_labels[calibration_indices], minlength=n_classes)
-    class_marginal = counts.astype(np.float64) / counts.sum()
-    sample_marginal = np.full(n_examples, 1.0 / n_examples, dtype=np.float64)
+    scores = logits.T / tau                     # S / tau, shape (K, N+M)
+    q0 = np.exp(scores - np.max(scores))        # Q(0) = exp(S/tau) / sum(exp(S/tau))
+    q0 /= q0.sum()
 
-    scores = (logits.T / tau)
-    q0 = np.exp(scores - np.max(scores))
-    q0 /= np.maximum(q0.sum(), eps)
-
-    c = np.ones(n_examples, dtype=np.float64)
-    r = np.ones(n_classes, dtype=np.float64)
+    c = np.ones(n_examples)                     # c(0) = 1
+    r = np.ones(m.shape[0])
     for _ in range(iterations):
-        r = class_marginal / np.maximum(q0 @ c, eps)
-        c = sample_marginal / np.maximum(q0.T @ r, eps)
+        r = m / np.maximum(q0 @ c, eps)         # Eq. (9)
+        c = u / np.maximum(q0.T @ r, eps)       # Eq. (10)
 
-    q = (r[:, None] * q0) * c[None, :]
-    q /= np.maximum(q.sum(axis=0, keepdims=True), eps)
-    return q.T.astype(np.float32)
+    q = (r[:, None] * q0) * c[None, :]          # Q* = Diag(r) Q(0) Diag(c)
+    q /= np.maximum(q.sum(axis=0, keepdims=True), eps)  # normalise each sample
+    return q.T

@@ -1,269 +1,340 @@
 #!/usr/bin/env python3
-"""Score the held-out test slice of EuroSAT conformal artifacts."""
+"""Hidden-test scorer for the EuroSAT zero-shot conformal gym.
+
+Every predictor on disk (``method/predictors/*.sh`` and
+``baseline/predictors/*.sh``) is run on each held-out instance in
+``eval/test/data``. A predictor receives only what the problem allows: the
+zero-shot logits of all calibration and query images of the instance, pooled
+and shuffled so calibration rows cannot be told apart from query rows, plus the
+class proportions of the calibration labels. It returns class probabilities.
+This file then performs split conformal prediction itself (LAC, APS, RAPS) and
+computes every scored number from those probabilities.
+
+The held-out answers are loaded into memory before any predictor runs and the
+data directory is made unreadable while predictors run. A predictor that
+crashes, writes nothing, or writes invalid probabilities fails the whole run:
+its entries receive the worst value of every metric in every experiment.
+"""
 
 from __future__ import annotations
 
 import argparse
 import json
+import math
+import os
+import re
+import shutil
+import stat
+import subprocess
+import sys
+import tempfile
 from pathlib import Path
 
 import numpy as np
 
-from eval.conformal import conformal_quantile, prediction_sets, true_label_scores
 
+ROOT = Path(__file__).resolve().parents[2]
+DATA_DIR = Path(__file__).resolve().parent / "data"
+SLICE_NAME = "test"
+DEFAULT_OUTPUT = "scoring/scores_test.json"
 
+# experiment name -> logits key in the pool file
+EXPERIMENTS = {
+    "eurosat_clip": "logits_clip_vit_b16",
+    "eurosat_clip_vit_b32": "logits_clip_vit_b32",
+}
 SCORES = ("lac", "aps", "raps")
 ALPHAS = (0.10, 0.05)
-SLICE_NAME = "test"
-SPLIT_SEED = 9173
-KNOWN_METHOD_NAMES = {
-    "zero_shot_probs": "clip_zero_shot",
-    "conf_ot_probs": "conf_ot",
-}
+RAPS_K_REG = 1
+RAPS_LAMBDA = 0.001
+PREDICTOR_DIRS = ("method/predictors", "baseline/predictors")
+FALLBACK_METHOD = "conf_ot"  # scored as failed when no method predictor exists
+COVERAGE_SLACK = 0.02  # marginal coverage below 1-alpha-slack fails the run
+PROB_TOL = 1e-3
+NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_]*$")
+
+
+class PredictorFailure(RuntimeError):
+    pass
+
+
+# ── conformal scoring ────────────────────────────────────────────────────────
 
 
 def metric_prefix(alpha: float) -> str:
     return f"alpha_{str(alpha).replace('.', '_')}"
 
 
-def method_name_from_key(key: str) -> str:
-    return KNOWN_METHOD_NAMES.get(key, key.removesuffix("_probs"))
+def conformal_quantile(scores: np.ndarray, alpha: float) -> float:
+    n = scores.shape[0]
+    rank = int(math.ceil((n + 1) * (1.0 - alpha)))
+    if rank > n:
+        return float("inf")
+    return float(np.partition(scores, rank - 1)[rank - 1])
 
 
-def slice_test_indices(
-    labels: np.ndarray,
-    test_idx: np.ndarray,
-    seed_position: int,
-) -> np.ndarray:
-    """Return the deterministic class-stratified half hidden from train scoring."""
-    selected: list[int] = []
-    for cls in np.unique(labels[test_idx]):
-        cls_idx = test_idx[labels[test_idx] == cls].copy()
-        rng = np.random.default_rng(SPLIT_SEED + 1009 * seed_position + int(cls))
-        rng.shuffle(cls_idx)
-        midpoint = len(cls_idx) // 2
-        selected.extend(cls_idx[midpoint:].tolist())
-    selected_array = np.asarray(selected, dtype=np.int64)
-    np.random.default_rng(SPLIT_SEED + 1009 * seed_position + 1).shuffle(selected_array)
-    return selected_array
+def candidate_scores(probs: np.ndarray, score_name: str) -> np.ndarray:
+    if score_name == "lac":
+        return 1.0 - probs
+    order = np.argsort(-probs, axis=1, kind="stable")
+    sorted_probs = np.take_along_axis(probs, order, axis=1)
+    cumulative = np.cumsum(sorted_probs, axis=1)
+    ranks = np.empty_like(order)
+    np.put_along_axis(ranks, order, np.broadcast_to(np.arange(probs.shape[1]), order.shape), axis=1)
+    scores = np.take_along_axis(cumulative, ranks, axis=1)
+    if score_name == "aps":
+        return scores
+    if score_name == "raps":
+        return scores + RAPS_LAMBDA * np.maximum(ranks + 1 - RAPS_K_REG, 0)
+    raise ValueError(score_name)
 
 
-def evaluate_one(
-    probs: np.ndarray,
-    labels: np.ndarray,
-    calibration_idx: np.ndarray,
-    test_idx: np.ndarray,
-    score_name: str,
-    alpha: float,
-) -> dict[str, float]:
-    calib_labels = labels[calibration_idx]
-    test_labels = labels[test_idx]
-    calib_scores = true_label_scores(probs[calibration_idx], calib_labels, score_name)
-    threshold = conformal_quantile(calib_scores, alpha)
-    sets = prediction_sets(probs[test_idx], threshold, score_name)
-    covered = sets[np.arange(test_labels.shape[0]), test_labels]
-
-    class_gaps = []
-    for cls in np.unique(labels):
-        mask = test_labels == cls
-        if np.any(mask):
-            class_gaps.append(abs(float(covered[mask].mean()) - (1.0 - alpha)))
-
-    return {
-        "coverage": float(covered.mean()),
-        "coverage_error": abs(float(covered.mean()) - (1.0 - alpha)),
-        "size": float(sets.sum(axis=1).mean()),
-        "ccv": float(100.0 * max(class_gaps)) if class_gaps else 0.0,
-    }
+def metric_names() -> list[str]:
+    names = ["top1_accuracy"]
+    for alpha in ALPHAS:
+        p = metric_prefix(alpha)
+        names += [f"{p}_coverage", f"{p}_size", f"{p}_ccv"]
+    return names
 
 
-def average_dicts(dicts: list[dict[str, float]]) -> dict[str, float]:
-    keys = dicts[0].keys()
-    return {key: float(np.mean([item[key] for item in dicts])) for key in keys}
+def worst_entry(n_classes: int) -> dict[str, float]:
+    entry = {"top1_accuracy": 0.0}
+    for alpha in ALPHAS:
+        p = metric_prefix(alpha)
+        entry[f"{p}_coverage"] = 0.0
+        entry[f"{p}_size"] = float(n_classes)
+        entry[f"{p}_ccv"] = 100.0 * max(alpha, 1.0 - alpha)
+    return entry
 
 
-def normalize_probs_by_seed(
-    probs: np.ndarray,
-    n_seeds: int,
-    n_examples: int,
-) -> np.ndarray:
-    probs = np.asarray(probs, dtype=np.float32)
-    if probs.ndim == 2:
-        if probs.shape[0] != n_examples:
-            raise ValueError(
-                f"2D probability array has {probs.shape[0]} examples, expected {n_examples}"
-            )
-        return np.repeat(probs[None, :, :], n_seeds, axis=0)
-    if probs.ndim == 3:
-        if probs.shape[0] != n_seeds or probs.shape[1] != n_examples:
-            raise ValueError(
-                "3D probability array must have shape "
-                f"({n_seeds}, {n_examples}, n_classes), got {probs.shape}"
-            )
-        return probs
-    raise ValueError(f"Probability arrays must be 2D or 3D, got shape {probs.shape}")
-
-
-def evaluate_method(
-    probs_by_seed: np.ndarray,
-    labels: np.ndarray,
-    calibration_indices: np.ndarray,
-    test_indices: np.ndarray,
-    score_name: str,
-) -> dict[str, float]:
-    seed_metrics = []
-    for seed_pos in range(calibration_indices.shape[0]):
-        probs = probs_by_seed[seed_pos]
-        sliced_test_idx = slice_test_indices(labels, test_indices[seed_pos], seed_pos)
-        metrics = {
-            "top1_accuracy": float(
-                100.0
-                * np.mean(np.argmax(probs[sliced_test_idx], axis=1) == labels[sliced_test_idx])
-            )
-        }
+def score_instance(probs: np.ndarray, labels: np.ndarray, calibration: np.ndarray) -> dict[str, dict[str, float]]:
+    """Return {score_name: {metric: value}} for one instance."""
+    query = ~calibration
+    y_cal, y_q = labels[calibration], labels[query]
+    top1 = 100.0 * float(np.mean(np.argmax(probs[query], axis=1) == y_q))
+    classes = np.unique(y_q)
+    out: dict[str, dict[str, float]] = {}
+    for score_name in SCORES:
+        cand = candidate_scores(probs, score_name)
+        cal_scores = cand[calibration][np.arange(y_cal.shape[0]), y_cal]
+        cand_q = cand[query]
+        metrics = {"top1_accuracy": top1}
         for alpha in ALPHAS:
-            alpha_metrics = evaluate_one(
-                probs,
-                labels,
-                calibration_indices[seed_pos],
-                sliced_test_idx,
-                score_name,
-                alpha,
-            )
-            prefix = metric_prefix(alpha)
-            metrics[f"{prefix}_coverage"] = alpha_metrics["coverage"]
-            metrics[f"{prefix}_coverage_error"] = alpha_metrics["coverage_error"]
-            metrics[f"{prefix}_size"] = alpha_metrics["size"]
-            metrics[f"{prefix}_ccv"] = alpha_metrics["ccv"]
-        seed_metrics.append(metrics)
-    return average_dicts(seed_metrics)
+            threshold = conformal_quantile(cal_scores, alpha)
+            sets = cand_q <= threshold
+            covered = sets[np.arange(y_q.shape[0]), y_q]
+            gaps = [abs(float(covered[y_q == k].mean()) - (1.0 - alpha)) for k in classes]
+            p = metric_prefix(alpha)
+            metrics[f"{p}_coverage"] = float(covered.mean())
+            metrics[f"{p}_size"] = float(sets.sum(axis=1).mean())
+            metrics[f"{p}_ccv"] = 100.0 * float(np.mean(gaps))
+        out[score_name] = metrics
+    return out
 
 
-def probability_keys(artifact: np.lib.npyio.NpzFile) -> list[str]:
-    keys = [key for key in artifact.files if key.endswith("_probs")]
-    if not keys:
-        raise ValueError("Artifact contains no '*_probs' arrays to score")
-    return sorted(keys, key=lambda key: (key not in KNOWN_METHOD_NAMES, key))
+# ── data ─────────────────────────────────────────────────────────────────────
 
 
-def evaluate_artifact(input_path: str) -> dict[str, dict[str, float]]:
-    artifact = np.load(input_path, allow_pickle=True)
-    labels = artifact["labels"].astype(np.int64)
-    calibration_indices = artifact["calibration_indices"].astype(np.int64)
-    test_indices = artifact["test_indices"].astype(np.int64)
-
-    results: dict[str, dict[str, float]] = {}
-    for key in probability_keys(artifact):
-        method_base = method_name_from_key(key)
-        probs_by_seed = normalize_probs_by_seed(
-            artifact[key],
-            calibration_indices.shape[0],
-            labels.shape[0],
-        )
-        for score_name in SCORES:
-            results[f"{method_base}_{score_name}"] = evaluate_method(
-                probs_by_seed,
-                labels,
-                calibration_indices,
-                test_indices,
-                score_name,
-            )
-    return results
+def _make_readable(path: Path) -> None:
+    if path.is_dir():
+        os.chmod(path, stat.S_IRWXU | stat.S_IRGRP | stat.S_IXGRP | stat.S_IROTH | stat.S_IXOTH)
+        for child in path.iterdir():
+            _make_readable(child)
+    elif path.exists():
+        os.chmod(path, stat.S_IRUSR | stat.S_IWUSR | stat.S_IRGRP | stat.S_IROTH)
 
 
-def expected_methods_from_train_scores(
-    train_scores_path: Path,
-    experiment_name: str,
-) -> set[str] | None:
-    if not train_scores_path.exists():
-        return None
-    train_scores = json.loads(train_scores_path.read_text())
-    experiments = train_scores.get("experiments", train_scores)
-    if experiment_name not in experiments:
-        raise ValueError(
-            f"{train_scores_path} does not contain experiment '{experiment_name}'"
-        )
-    exp = experiments[experiment_name]
-    results = exp.get("results", exp)
-    return {name for name in results if not name.startswith("_")}
+def load_slice() -> dict:
+    _make_readable(DATA_DIR)  # undo a lock left behind by an interrupted run
+    with np.load(DATA_DIR / "hidden_pool_logits.npz", allow_pickle=False) as f:
+        logits = {exp: np.array(f[key], dtype=np.float32) for exp, key in EXPERIMENTS.items()}
+    with np.load(DATA_DIR / "hidden_pool_labels.npz", allow_pickle=False) as f:
+        labels = np.array(f["labels"], dtype=np.int64)
+    with np.load(DATA_DIR / "hidden_instances.npz", allow_pickle=False) as f:
+        rows = np.array(f["rows"], dtype=np.int64)
+        calibration = np.array(f["calibration"], dtype=bool)
+        class_order = np.array(f["class_order"], dtype=np.int64)
+    return {"logits": logits, "labels": labels, "rows": rows,
+            "calibration": calibration, "class_order": class_order}
 
 
-def filter_to_expected_methods(
-    results: dict[str, dict[str, float]],
-    expected_methods: set[str] | None,
-    experiment_name: str,
-) -> dict[str, dict[str, float]]:
-    if expected_methods is None:
-        return results
-    missing = sorted(expected_methods - results.keys())
-    if missing:
-        raise ValueError(
-            f"Artifact is missing methods scored on train for {experiment_name}: {missing}"
-        )
-    return {method: results[method] for method in sorted(expected_methods)}
+def build_instance(data: dict, exp: str, s: int):
+    rows = data["rows"][s]
+    order = data["class_order"][s]  # presented column j is original class order[j]
+    inverse = np.empty_like(order)
+    inverse[order] = np.arange(order.shape[0])
+    logits = data["logits"][exp][rows][:, order]
+    labels = inverse[data["labels"][rows]]
+    calibration = data["calibration"][s]
+    counts = np.bincount(labels[calibration], minlength=order.shape[0]).astype(np.float64)
+    return np.ascontiguousarray(logits, dtype=np.float32), labels, calibration, counts / counts.sum()
+
+
+class _Locked:
+    """Make the held-out data directory unreadable while predictors run."""
+
+    def __enter__(self):
+        self.modes = {}
+        for p in [DATA_DIR, *DATA_DIR.iterdir()]:
+            self.modes[p] = stat.S_IMODE(p.stat().st_mode)
+        for p in DATA_DIR.iterdir():
+            os.chmod(p, 0)
+        os.chmod(DATA_DIR, 0)
+        return self
+
+    def __exit__(self, *exc):
+        os.chmod(DATA_DIR, self.modes[DATA_DIR])
+        for p, mode in self.modes.items():
+            os.chmod(p, mode)
+        return False
+
+
+# ── predictors ───────────────────────────────────────────────────────────────
+
+
+def discover_predictors() -> dict[str, Path]:
+    found: dict[str, Path] = {}
+    for rel in PREDICTOR_DIRS:
+        d = ROOT / rel
+        if not d.is_dir():
+            continue
+        for script in sorted(d.glob("*.sh")):
+            name = script.stem
+            if not NAME_RE.match(name):
+                print(f"[skip] predictor name {name!r} is not [A-Za-z0-9_]", file=sys.stderr)
+                continue
+            if name in found:
+                print(f"[skip] duplicate predictor {script} (using {found[name]})", file=sys.stderr)
+                continue
+            found[name] = script
+    return found
+
+
+def run_predictor(script: Path, logits: np.ndarray, marginal: np.ndarray, workdir: Path) -> np.ndarray:
+    in_path, out_path = workdir / "input.npz", workdir / "output.npz"
+    for p in (in_path, out_path):
+        if p.exists():
+            p.unlink()
+    np.savez(in_path, logits=logits, label_marginal=marginal)
+    proc = subprocess.run(
+        ["bash", str(script), str(in_path), str(out_path)],
+        cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
+    )
+    if proc.returncode != 0:
+        raise PredictorFailure(f"exit code {proc.returncode}: {proc.stderr[-800:]}")
+    if not out_path.exists():
+        raise PredictorFailure("no output file written")
+    try:
+        with np.load(out_path, allow_pickle=False) as out:
+            probs = np.array(out["probs"])
+    except Exception as exc:  # noqa: BLE001 - any unreadable output is a failure
+        raise PredictorFailure(f"unreadable output: {exc}") from exc
+    n, k = logits.shape
+    if probs.shape != (n, k):
+        raise PredictorFailure(f"probs shape {probs.shape}, expected {(n, k)}")
+    if not np.issubdtype(probs.dtype, np.number) or np.issubdtype(probs.dtype, np.complexfloating):
+        raise PredictorFailure(f"probs dtype {probs.dtype} is not real")
+    probs = probs.astype(np.float64)
+    if not np.all(np.isfinite(probs)):
+        raise PredictorFailure("probs contain NaN or inf")
+    if probs.min() < -PROB_TOL or probs.max() > 1.0 + PROB_TOL:
+        raise PredictorFailure("probs outside [0, 1]")
+    if np.max(np.abs(probs.sum(axis=1) - 1.0)) > PROB_TOL:
+        raise PredictorFailure("probability rows do not sum to 1")
+    probs = np.clip(probs, 0.0, 1.0)
+    return probs / probs.sum(axis=1, keepdims=True)
+
+
+# ── main ─────────────────────────────────────────────────────────────────────
 
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
-    parser.add_argument(
-        "--input",
-        action="append",
-        default=None,
-        help="Method artifact to evaluate. May be passed more than once.",
-    )
-    parser.add_argument("--output", default="scoring/scores_test.json")
-    parser.add_argument(
-        "--experiment-name",
-        action="append",
-        default=None,
-        help="Experiment name matching each --input. May be passed more than once.",
-    )
-    parser.add_argument(
-        "--train-scores",
-        default="scoring/scores_train.json",
-        help="Train-slice score file whose method entries must be mirrored if present.",
-    )
+    parser.add_argument("--output", default=DEFAULT_OUTPUT)
+    parser.add_argument("--details", default=None, help="optional per-instance metrics JSON")
     return parser.parse_args()
 
 
 def main() -> None:
     args = parse_args()
-    inputs = args.input or [
-        "checkpoints/clip_vit_b16_eurosat_outputs.npz",
-        "checkpoints/clip_vit_b32_eurosat_outputs.npz",
-    ]
-    experiment_names = args.experiment_name or [
-        "eurosat_clip",
-        "eurosat_clip_vit_b32",
-    ]
-    if len(inputs) != len(experiment_names):
-        raise ValueError(
-            "The number of --input values must match the number of "
-            "--experiment-name values."
-        )
+    output = ROOT / args.output
+    if output.exists():
+        output.unlink()  # never leave a stale score file behind
 
-    train_scores_path = Path(args.train_scores)
+    data = load_slice()
+    n_inst = data["rows"].shape[0]
+    n_classes = data["class_order"].shape[1]
+    instances = {exp: [build_instance(data, exp, s) for s in range(n_inst)] for exp in EXPERIMENTS}
+
+    predictors = discover_predictors()
+    has_method = any(p.parent == ROOT / PREDICTOR_DIRS[0] for p in predictors.values())
+    names = list(predictors) + ([] if has_method else [FALLBACK_METHOD])
+
+    per_instance: dict[str, dict[str, list]] = {name: {exp: [] for exp in EXPERIMENTS} for name in names}
+    failures: dict[str, str] = {}
+    if not has_method:
+        failures[FALLBACK_METHOD] = "no predictor in method/predictors"
+
+    workdir = Path(tempfile.mkdtemp(prefix="gym_test_"))
+    try:
+        with _Locked():
+            for name, script in predictors.items():
+                print(f"[{SLICE_NAME}] running predictor {name} ({script.relative_to(ROOT)})", flush=True)
+                for exp in EXPERIMENTS:
+                    if name in failures:
+                        break
+                    for s, (logits, labels, calibration, marginal) in enumerate(instances[exp]):
+                        try:
+                            probs = run_predictor(script, logits, marginal, workdir)
+                        except PredictorFailure as exc:
+                            failures[name] = f"{exp} instance {s}: {exc}"
+                            break
+                        per_instance[name][exp].append(score_instance(probs, labels, calibration))
+    finally:
+        shutil.rmtree(workdir, ignore_errors=True)
+
     experiments = {}
-    for input_path, experiment_name in zip(inputs, experiment_names):
-        expected_methods = expected_methods_from_train_scores(
-            train_scores_path,
-            experiment_name,
-        )
-        results = filter_to_expected_methods(
-            evaluate_artifact(input_path),
-            expected_methods,
-            experiment_name,
-        )
-        experiments[experiment_name] = {
-            "slice": SLICE_NAME,
-            "results": results,
-        }
+    for exp in EXPERIMENTS:
+        results = {}
+        for name in names:
+            rows = per_instance[name][exp]
+            for score_name in SCORES:
+                key = f"{name}_{score_name}"
+                if name in failures or len(rows) != n_inst:
+                    results[key] = worst_entry(n_classes)
+                    continue
+                results[key] = {
+                    m: float(np.mean([r[score_name][m] for r in rows])) for m in metric_names()
+                }
+        experiments[exp] = {"slice": SLICE_NAME, "n_instances": n_inst, "results": results}
 
-    output = Path(args.output)
+    # A failed constraint fails the run: marginal coverage must hold.
+    for name in names:
+        if name in failures:
+            continue
+        for exp in EXPERIMENTS:
+            for score_name in SCORES:
+                entry = experiments[exp]["results"][f"{name}_{score_name}"]
+                for alpha in ALPHAS:
+                    cov = entry[f"{metric_prefix(alpha)}_coverage"]
+                    if not cov >= 1.0 - alpha - COVERAGE_SLACK:
+                        failures[name] = f"{exp} {score_name}: coverage {cov:.4f} at alpha {alpha}"
+    for name in failures:
+        for exp in EXPERIMENTS:
+            for score_name in SCORES:
+                experiments[exp]["results"][f"{name}_{score_name}"] = worst_entry(n_classes)
+    for exp in EXPERIMENTS:
+        experiments[exp]["failed_methods"] = dict(sorted(failures.items()))
+
     output.parent.mkdir(parents=True, exist_ok=True)
-    scores = {"experiments": experiments}
-    output.write_text(json.dumps(scores, indent=2) + "\n")
-    print(json.dumps(scores, indent=2))
+    output.write_text(json.dumps({"experiments": experiments}, indent=2) + "\n")
+    if args.details:
+        Path(args.details).parent.mkdir(parents=True, exist_ok=True)
+        Path(args.details).write_text(json.dumps(
+            {"failures": failures, "per_instance": per_instance}, indent=1) + "\n")
+    for name, why in failures.items():
+        print(f"[{SLICE_NAME}] FAILED {name}: {why}", file=sys.stderr)
+    print(f"[{SLICE_NAME}] wrote {output.relative_to(ROOT)} for {len(names)} method(s)")
 
 
 if __name__ == "__main__":

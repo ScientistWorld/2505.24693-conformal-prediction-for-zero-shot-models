@@ -1,20 +1,7 @@
 #!/bin/bash
+# Score every predictor on disk (method/predictors/*.sh, baseline/predictors/*.sh)
+# on the held-out instances in eval/test/data. Writes scoring/scores_test.json.
+# Runs with no arguments; extra flags are passed to the evaluator.
 set -euo pipefail
-
 cd "$(dirname "$0")/.."
-
-OUTPUT="${2:-scoring/scores_test.json}"
-TRAIN_SCORES="${TRAIN_SCORES:-scoring/scores_train.json}"
-
-if [ "$#" -ge 1 ]; then
-    EXPERIMENT_NAME="${EXPERIMENT_NAME:-eurosat_clip}"
-    python -m eval.test.evaluate \
-        --input "$1" \
-        --output "$OUTPUT" \
-        --experiment-name "$EXPERIMENT_NAME" \
-        --train-scores "$TRAIN_SCORES"
-else
-    python -m eval.test.evaluate \
-        --output "$OUTPUT" \
-        --train-scores "$TRAIN_SCORES"
-fi
+python -m eval.test.evaluate "$@"

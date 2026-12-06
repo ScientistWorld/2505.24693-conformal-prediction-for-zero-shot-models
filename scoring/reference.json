@@ -1,54 +1,44 @@
 {
   "experiments": {
     "eurosat_clip": {
-      "description": "EuroSAT zero-shot conformal prediction. Paper reference values are the reported CLIP ViT-B/16 EuroSAT results.",
+      "description": "EuroSAT zero-shot split conformal prediction with CLIP ViT-B/16 logits. Each instance is a class-imbalanced EuroSAT test partition (6,135 images, per-class counts 1000..333 in random class order) split 50/50 into calibration and query, 20 instances per slice; the hidden slice uses EuroSAT images disjoint from the development slice. Paper reference values are the reported CLIP ViT-B/16 EuroSAT results (CoOp test split, imbalance ratio 1.5), comparable in scale but not identical in data.",
       "weight": 0.65,
       "primary_metric": "alpha_0_1_size",
       "metrics": {
         "top1_accuracy": {
           "higher_is_better": true,
-          "coefficient": 0.35,
-          "description": "Classification accuracy of the probability artifact on the scored query slice."
+          "coefficient": 0.3,
+          "description": "Top-1 accuracy (%) of the probabilities on the query images, averaged over instances."
         },
         "alpha_0_1_coverage": {
           "higher_is_better": true,
-          "coefficient": 0.1,
-          "description": "Marginal conformal coverage at alpha 0.10, retained as a visible diagnostic for under-coverage."
-        },
-        "alpha_0_1_coverage_error": {
-          "higher_is_better": false,
-          "coefficient": -0.7,
-          "description": "Absolute deviation from the nominal 0.90 coverage target at alpha 0.10."
+          "coefficient": 0.0,
+          "description": "Marginal coverage of the alpha=0.10 sets. Constraint, not ranked: the evaluator fails the run (worst values everywhere) if it falls below 0.88."
         },
         "alpha_0_1_size": {
           "higher_is_better": false,
           "coefficient": -1.0,
-          "description": "Average conformal prediction-set size at alpha 0.10."
+          "description": "Average prediction-set size at alpha=0.10 (paper's main efficiency metric)."
         },
         "alpha_0_1_ccv": {
           "higher_is_better": false,
-          "coefficient": -0.4,
-          "description": "Worst class-conditional coverage gap from the nominal 0.90 target, reported in percentage points."
+          "coefficient": -0.5,
+          "description": "Class-conditional coverage violation at alpha=0.10: mean over classes of |class coverage - 0.90|, in percentage points (paper Eq. 16)."
         },
         "alpha_0_05_coverage": {
           "higher_is_better": true,
-          "coefficient": 0.1,
-          "description": "Marginal conformal coverage at alpha 0.05, retained as a visible diagnostic for under-coverage."
-        },
-        "alpha_0_05_coverage_error": {
-          "higher_is_better": false,
-          "coefficient": -0.6,
-          "description": "Absolute deviation from the nominal 0.95 coverage target at alpha 0.05."
+          "coefficient": 0.0,
+          "description": "Marginal coverage of the alpha=0.05 sets. Constraint, not ranked: the run fails if it falls below 0.93."
         },
         "alpha_0_05_size": {
           "higher_is_better": false,
           "coefficient": -0.8,
-          "description": "Average conformal prediction-set size at alpha 0.05."
+          "description": "Average prediction-set size at alpha=0.05."
         },
         "alpha_0_05_ccv": {
           "higher_is_better": false,
           "coefficient": -0.3,
-          "description": "Worst class-conditional coverage gap from the nominal 0.95 target, reported in percentage points."
+          "description": "Class-conditional coverage violation at alpha=0.05 (mean over classes, percentage points)."
         }
       },
       "results": {
@@ -60,9 +50,7 @@
           "alpha_0_1_ccv": 11.54,
           "alpha_0_05_coverage": 0.95,
           "alpha_0_05_size": 4.43,
-          "alpha_0_05_ccv": 5.88,
-          "alpha_0_1_coverage_error": 0.001,
-          "alpha_0_05_coverage_error": 0.0
+          "alpha_0_05_ccv": 5.88
         },
         "conf_ot_lac": {
           "type": "proposed",
@@ -72,9 +60,7 @@
           "alpha_0_1_ccv": 7.04,
           "alpha_0_05_coverage": 0.951,
           "alpha_0_05_size": 3.15,
-          "alpha_0_05_ccv": 3.5,
-          "alpha_0_1_coverage_error": 0.001,
-          "alpha_0_05_coverage_error": 0.001
+          "alpha_0_05_ccv": 3.5
         },
         "clip_zero_shot_aps": {
           "type": "baseline",
@@ -84,9 +70,7 @@
           "alpha_0_1_ccv": 10.12,
           "alpha_0_05_coverage": 0.949,
           "alpha_0_05_size": 4.88,
-          "alpha_0_05_ccv": 5.27,
-          "alpha_0_1_coverage_error": 0.001,
-          "alpha_0_05_coverage_error": 0.001
+          "alpha_0_05_ccv": 5.27
         },
         "conf_ot_aps": {
           "type": "proposed",
@@ -96,9 +80,7 @@
           "alpha_0_1_ccv": 4.5,
           "alpha_0_05_coverage": 0.951,
           "alpha_0_05_size": 3.47,
-          "alpha_0_05_ccv": 2.63,
-          "alpha_0_1_coverage_error": 0.001,
-          "alpha_0_05_coverage_error": 0.001
+          "alpha_0_05_ccv": 2.63
         },
         "clip_zero_shot_raps": {
           "type": "baseline",
@@ -108,9 +90,7 @@
           "alpha_0_1_ccv": 10.17,
           "alpha_0_05_coverage": 0.949,
           "alpha_0_05_size": 4.9,
-          "alpha_0_05_ccv": 5.42,
-          "alpha_0_1_coverage_error": 0.0,
-          "alpha_0_05_coverage_error": 0.001
+          "alpha_0_05_ccv": 5.42
         },
         "conf_ot_raps": {
           "type": "proposed",
@@ -120,61 +100,49 @@
           "alpha_0_1_ccv": 4.5,
           "alpha_0_05_coverage": 0.951,
           "alpha_0_05_size": 3.45,
-          "alpha_0_05_ccv": 2.68,
-          "alpha_0_1_coverage_error": 0.002,
-          "alpha_0_05_coverage_error": 0.001
+          "alpha_0_05_ccv": 2.68
         }
       }
     },
     "eurosat_clip_vit_b32": {
-      "description": "EuroSAT zero-shot conformal prediction. Paper reference values are the reported CLIP ViT-B/32 EuroSAT results from Appendix Table 13.",
+      "description": "Same protocol and instances as eurosat_clip with CLIP ViT-B/32 logits. Paper reference values are the reported CLIP ViT-B/32 EuroSAT results from Appendix Table 13.",
       "weight": 0.35,
       "primary_metric": "alpha_0_1_size",
       "metrics": {
         "top1_accuracy": {
           "higher_is_better": true,
-          "coefficient": 0.35,
-          "description": "Classification accuracy of the probability artifact on the scored query slice."
+          "coefficient": 0.3,
+          "description": "Top-1 accuracy (%) of the probabilities on the query images, averaged over instances."
         },
         "alpha_0_1_coverage": {
           "higher_is_better": true,
-          "coefficient": 0.1,
-          "description": "Marginal conformal coverage at alpha 0.10, retained as a visible diagnostic for under-coverage."
-        },
-        "alpha_0_1_coverage_error": {
-          "higher_is_better": false,
-          "coefficient": -0.7,
-          "description": "Absolute deviation from the nominal 0.90 coverage target at alpha 0.10."
+          "coefficient": 0.0,
+          "description": "Marginal coverage of the alpha=0.10 sets. Constraint, not ranked: the evaluator fails the run (worst values everywhere) if it falls below 0.88."
         },
         "alpha_0_1_size": {
           "higher_is_better": false,
           "coefficient": -1.0,
-          "description": "Average conformal prediction-set size at alpha 0.10."
+          "description": "Average prediction-set size at alpha=0.10 (paper's main efficiency metric)."
         },
         "alpha_0_1_ccv": {
           "higher_is_better": false,
-          "coefficient": -0.4,
-          "description": "Worst class-conditional coverage gap from the nominal 0.90 target, reported in percentage points."
+          "coefficient": -0.5,
+          "description": "Class-conditional coverage violation at alpha=0.10: mean over classes of |class coverage - 0.90|, in percentage points (paper Eq. 16)."
         },
         "alpha_0_05_coverage": {
           "higher_is_better": true,
-          "coefficient": 0.1,
-          "description": "Marginal conformal coverage at alpha 0.05, retained as a visible diagnostic for under-coverage."
-        },
-        "alpha_0_05_coverage_error": {
-          "higher_is_better": false,
-          "coefficient": -0.6,
-          "description": "Absolute deviation from the nominal 0.95 coverage target at alpha 0.05."
+          "coefficient": 0.0,
+          "description": "Marginal coverage of the alpha=0.05 sets. Constraint, not ranked: the run fails if it falls below 0.93."
         },
         "alpha_0_05_size": {
           "higher_is_better": false,
           "coefficient": -0.8,
-          "description": "Average conformal prediction-set size at alpha 0.05."
+          "description": "Average prediction-set size at alpha=0.05."
         },
         "alpha_0_05_ccv": {
           "higher_is_better": false,
           "coefficient": -0.3,
-          "description": "Worst class-conditional coverage gap from the nominal 0.95 target, reported in percentage points."
+          "description": "Class-conditional coverage violation at alpha=0.05 (mean over classes, percentage points)."
         }
       },
       "results": {
@@ -186,9 +154,7 @@
           "alpha_0_1_ccv": 12.26,
           "alpha_0_05_coverage": 0.949,
           "alpha_0_05_size": 6.02,
-          "alpha_0_05_ccv": 6.47,
-          "alpha_0_1_coverage_error": 0.001,
-          "alpha_0_05_coverage_error": 0.001
+          "alpha_0_05_ccv": 6.47
         },
         "conf_ot_lac": {
           "type": "proposed",
@@ -198,9 +164,7 @@
           "alpha_0_1_ccv": 7.056,
           "alpha_0_05_coverage": 0.95,
           "alpha_0_05_size": 4.54,
-          "alpha_0_05_ccv": 4.66,
-          "alpha_0_1_coverage_error": 0.0,
-          "alpha_0_05_coverage_error": 0.0
+          "alpha_0_05_ccv": 4.66
         },
         "clip_zero_shot_aps": {
           "type": "baseline",
@@ -210,9 +174,7 @@
           "alpha_0_1_ccv": 11.02,
           "alpha_0_05_coverage": 0.949,
           "alpha_0_05_size": 6.18,
-          "alpha_0_05_ccv": 6.27,
-          "alpha_0_1_coverage_error": 0.0,
-          "alpha_0_05_coverage_error": 0.001
+          "alpha_0_05_ccv": 6.27
         },
         "conf_ot_aps": {
           "type": "proposed",
@@ -222,9 +184,7 @@
           "alpha_0_1_ccv": 6.57,
           "alpha_0_05_coverage": 0.951,
           "alpha_0_05_size": 5.02,
-          "alpha_0_05_ccv": 3.81,
-          "alpha_0_1_coverage_error": 0.0,
-          "alpha_0_05_coverage_error": 0.001
+          "alpha_0_05_ccv": 3.81
         },
         "clip_zero_shot_raps": {
           "type": "baseline",
@@ -234,9 +194,7 @@
           "alpha_0_1_ccv": 11.15,
           "alpha_0_05_coverage": 0.949,
           "alpha_0_05_size": 6.22,
-          "alpha_0_05_ccv": 6.37,
-          "alpha_0_1_coverage_error": 0.0,
-          "alpha_0_05_coverage_error": 0.001
+          "alpha_0_05_ccv": 6.37
         },
         "conf_ot_raps": {
           "type": "proposed",
@@ -246,9 +204,7 @@
           "alpha_0_1_ccv": 6.64,
           "alpha_0_05_coverage": 0.95,
           "alpha_0_05_size": 5.01,
-          "alpha_0_05_ccv": 3.84,
-          "alpha_0_1_coverage_error": 0.001,
-          "alpha_0_05_coverage_error": 0.0
+          "alpha_0_05_ccv": 3.84
         }
       }
     }

@@ -1,0 +1,12 @@
+{
+  "experiments": {
+    "eurosat_clip": {
+      "slice": "test",
+      "results": {}
+    },
+    "eurosat_clip_vit_b32": {
+      "slice": "test",
+      "results": {}
+    }
+  }
+}

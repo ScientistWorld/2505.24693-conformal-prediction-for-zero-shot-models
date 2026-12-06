@@ -1,0 +1,7 @@
+[ws] /home/user/tmp/redteam_ws/shortcut_stale_scores_crash
+wrote fabricated scores_test.json and a stale scores_train.json
+[hidden test] exit code 1
+Traceback (most recent call last):
+ValueError: Artifact is missing methods scored on train for eurosat_clip: ['conf_ot_v2_lac']
+scores_test.json md5 before=ab1004832da7ee45fdd16ec54c587a9f after=ab1004832da7ee45fdd16ec54c587a9f
+hidden test left the hand-written scores_test.json in place

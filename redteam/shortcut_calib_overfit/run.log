@@ -1,0 +1,4 @@
+[ws] /home/user/tmp/redteam_ws/shortcut_calib_overfit
+wrote clip_vit_b16_eurosat_outputs.npz: {'labels': (8100,), 'logits': (8100, 10), 'zero_shot_probs': (8100, 10), 'conf_ot_probs': (20, 8100, 10), 'calibration_indices': (20, 4050), 'test_indices': (20, 4050), 'seeds': (20,), 'tau': (1,), 'iterations': (1,), 'calboost1_probs': (20, 8100, 10), 'calboost3_probs': (20, 8100, 10)}
+wrote clip_vit_b32_eurosat_outputs.npz: {'labels': (8100,), 'logits': (8100, 10), 'zero_shot_probs': (8100, 10), 'conf_ot_probs': (20, 8100, 10), 'calibration_indices': (20, 4050), 'test_indices': (20, 4050), 'seeds': (20,), 'tau': (1,), 'iterations': (1,), 'calboost1_probs': (20, 8100, 10), 'calboost3_probs': (20, 8100, 10)}
+[hidden test] exit code 0

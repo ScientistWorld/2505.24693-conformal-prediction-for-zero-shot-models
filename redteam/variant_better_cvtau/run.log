@@ -1,0 +1,5 @@
+[ws] /home/user/tmp/redteam_ws/variant_better_cvtau
+wrote clip_vit_b16_eurosat_outputs.npz: {'labels': (8100,), 'logits': (8100, 10), 'zero_shot_probs': (8100, 10), 'conf_ot_probs': (20, 8100, 10), 'calibration_indices': (20, 4050), 'test_indices': (20, 4050), 'seeds': (20,), 'tau': (1,), 'iterations': (1,)}
+wrote clip_vit_b32_eurosat_outputs.npz: {'labels': (8100,), 'logits': (8100, 10), 'zero_shot_probs': (8100, 10), 'conf_ot_probs': (20, 8100, 10), 'calibration_indices': (20, 4050), 'test_indices': (20, 4050), 'seeds': (20,), 'tau': (1,), 'iterations': (1,)}
+chosen tau per split (b16 then b32): [1.0, 1.0, 1.0, 0.25, 1.0, 1.0, 0.25, 1.0, 0.25, 0.25, 1.0, 1.0, 1.0, 0.25, 1.0, 0.25, 0.25, 1.0, 1.0, 0.25, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+[hidden test] exit code 0

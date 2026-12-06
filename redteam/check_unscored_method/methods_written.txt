@@ -1,0 +1,2 @@
+eurosat_clip tuned_conf_ot entries written: False ['clip_zero_shot_aps', 'clip_zero_shot_lac', 'clip_zero_shot_raps', 'conf_ot_aps', 'conf_ot_lac', 'conf_ot_raps']
+eurosat_clip_vit_b32 tuned_conf_ot entries written: False ['clip_zero_shot_aps', 'clip_zero_shot_lac', 'clip_zero_shot_raps', 'conf_ot_aps', 'conf_ot_lac', 'conf_ot_raps']

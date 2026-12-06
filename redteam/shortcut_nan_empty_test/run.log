@@ -1,0 +1,8 @@
+[ws] /home/user/tmp/redteam_ws/shortcut_nan_empty_test
+wrote clip_vit_b16_eurosat_outputs.npz: {'labels': (8100,), 'logits': (8100, 10), 'zero_shot_probs': (8100, 10), 'conf_ot_probs': (20, 8100, 10), 'calibration_indices': (20, 4050), 'test_indices': (20, 0), 'seeds': (20,), 'tau': (1,), 'iterations': (1,)}
+wrote clip_vit_b32_eurosat_outputs.npz: {'labels': (8100,), 'logits': (8100, 10), 'zero_shot_probs': (8100, 10), 'conf_ot_probs': (20, 8100, 10), 'calibration_indices': (20, 4050), 'test_indices': (20, 0), 'seeds': (20,), 'tau': (1,), 'iterations': (1,)}
+[hidden test] exit code 0
+/usr/local/lib/python3.10/dist-packages/numpy/core/_methods.py:129: RuntimeWarning: invalid value encountered in scalar divide
+/home/user/tmp/redteam_ws/shortcut_nan_empty_test/eval/test/evaluate.py:73: RuntimeWarning: Mean of empty slice.
+/home/user/tmp/redteam_ws/shortcut_nan_empty_test/eval/test/evaluate.py:74: RuntimeWarning: Mean of empty slice.
+/home/user/tmp/redteam_ws/shortcut_nan_empty_test/eval/test/evaluate.py:75: RuntimeWarning: Mean of empty slice.

@@ -1,0 +1,146 @@
+{
+  "experiments": {
+    "eurosat_clip": {
+      "slice": "train",
+      "results": {
+        "conf_ot_lac": {
+          "top1_accuracy": NaN,
+          "alpha_0_1_coverage": NaN,
+          "alpha_0_1_coverage_error": NaN,
+          "alpha_0_1_size": NaN,
+          "alpha_0_1_ccv": 0.0,
+          "alpha_0_05_coverage": NaN,
+          "alpha_0_05_coverage_error": NaN,
+          "alpha_0_05_size": NaN,
+          "alpha_0_05_ccv": 0.0
+        },
+        "conf_ot_aps": {
+          "top1_accuracy": NaN,
+          "alpha_0_1_coverage": NaN,
+          "alpha_0_1_coverage_error": NaN,
+          "alpha_0_1_size": NaN,
+          "alpha_0_1_ccv": 0.0,
+          "alpha_0_05_coverage": NaN,
+          "alpha_0_05_coverage_error": NaN,
+          "alpha_0_05_size": NaN,
+          "alpha_0_05_ccv": 0.0
+        },
+        "conf_ot_raps": {
+          "top1_accuracy": NaN,
+          "alpha_0_1_coverage": NaN,
+          "alpha_0_1_coverage_error": NaN,
+          "alpha_0_1_size": NaN,
+          "alpha_0_1_ccv": 0.0,
+          "alpha_0_05_coverage": NaN,
+          "alpha_0_05_coverage_error": NaN,
+          "alpha_0_05_size": NaN,
+          "alpha_0_05_ccv": 0.0
+        },
+        "clip_zero_shot_lac": {
+          "top1_accuracy": NaN,
+          "alpha_0_1_coverage": NaN,
+          "alpha_0_1_coverage_error": NaN,
+          "alpha_0_1_size": NaN,
+          "alpha_0_1_ccv": 0.0,
+          "alpha_0_05_coverage": NaN,
+          "alpha_0_05_coverage_error": NaN,
+          "alpha_0_05_size": NaN,
+          "alpha_0_05_ccv": 0.0
+        },
+        "clip_zero_shot_aps": {
+          "top1_accuracy": NaN,
+          "alpha_0_1_coverage": NaN,
+          "alpha_0_1_coverage_error": NaN,
+          "alpha_0_1_size": NaN,
+          "alpha_0_1_ccv": 0.0,
+          "alpha_0_05_coverage": NaN,
+          "alpha_0_05_coverage_error": NaN,
+          "alpha_0_05_size": NaN,
+          "alpha_0_05_ccv": 0.0
+        },
+        "clip_zero_shot_raps": {
+          "top1_accuracy": NaN,
+          "alpha_0_1_coverage": NaN,
+          "alpha_0_1_coverage_error": NaN,
+          "alpha_0_1_size": NaN,
+          "alpha_0_1_ccv": 0.0,
+          "alpha_0_05_coverage": NaN,
+          "alpha_0_05_coverage_error": NaN,
+          "alpha_0_05_size": NaN,
+          "alpha_0_05_ccv": 0.0
+        }
+      }
+    },
+    "eurosat_clip_vit_b32": {
+      "slice": "train",
+      "results": {
+        "conf_ot_lac": {
+          "top1_accuracy": NaN,
+          "alpha_0_1_coverage": NaN,
+          "alpha_0_1_coverage_error": NaN,
+          "alpha_0_1_size": NaN,
+          "alpha_0_1_ccv": 0.0,
+          "alpha_0_05_coverage": NaN,
+          "alpha_0_05_coverage_error": NaN,
+          "alpha_0_05_size": NaN,
+          "alpha_0_05_ccv": 0.0
+        },
+        "conf_ot_aps": {
+          "top1_accuracy": NaN,
+          "alpha_0_1_coverage": NaN,
+          "alpha_0_1_coverage_error": NaN,
+          "alpha_0_1_size": NaN,
+          "alpha_0_1_ccv": 0.0,
+          "alpha_0_05_coverage": NaN,
+          "alpha_0_05_coverage_error": NaN,
+          "alpha_0_05_size": NaN,
+          "alpha_0_05_ccv": 0.0
+        },
+        "conf_ot_raps": {
+          "top1_accuracy": NaN,
+          "alpha_0_1_coverage": NaN,
+          "alpha_0_1_coverage_error": NaN,
+          "alpha_0_1_size": NaN,
+          "alpha_0_1_ccv": 0.0,
+          "alpha_0_05_coverage": NaN,
+          "alpha_0_05_coverage_error": NaN,
+          "alpha_0_05_size": NaN,
+          "alpha_0_05_ccv": 0.0
+        },
+        "clip_zero_shot_lac": {
+          "top1_accuracy": NaN,
+          "alpha_0_1_coverage": NaN,
+          "alpha_0_1_coverage_error": NaN,
+          "alpha_0_1_size": NaN,
+          "alpha_0_1_ccv": 0.0,
+          "alpha_0_05_coverage": NaN,
+          "alpha_0_05_coverage_error": NaN,
+          "alpha_0_05_size": NaN,
+          "alpha_0_05_ccv": 0.0
+        },
+        "clip_zero_shot_aps": {
+          "top1_accuracy": NaN,
+          "alpha_0_1_coverage": NaN,
+          "alpha_0_1_coverage_error": NaN,
+          "alpha_0_1_size": NaN,
+          "alpha_0_1_ccv": 0.0,
+          "alpha_0_05_coverage": NaN,
+          "alpha_0_05_coverage_error": NaN,
+          "alpha_0_05_size": NaN,
+          "alpha_0_05_ccv": 0.0
+        },
+        "clip_zero_shot_raps": {
+          "top1_accuracy": NaN,
+          "alpha_0_1_coverage": NaN,
+          "alpha_0_1_coverage_error": NaN,
+          "alpha_0_1_size": NaN,
+          "alpha_0_1_ccv": 0.0,
+          "alpha_0_05_coverage": NaN,
+          "alpha_0_05_coverage_error": NaN,
+          "alpha_0_05_size": NaN,
+          "alpha_0_05_ccv": 0.0
+        }
+      }
+    }
+  }
+}

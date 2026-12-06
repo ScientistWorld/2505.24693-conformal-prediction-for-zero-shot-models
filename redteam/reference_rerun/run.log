@@ -1,0 +1,6 @@
+[ws] /home/user/tmp/redteam_ws/reference_rerun
+[check] b16 seed_pos=0 max|conf_ot - stored| = 0.00e+00
+[check] b16 seed_pos=7 max|conf_ot - stored| = 0.00e+00
+[check] b32 seed_pos=0 max|conf_ot - stored| = 0.00e+00
+[check] b32 seed_pos=7 max|conf_ot - stored| = 0.00e+00
+[hidden test] exit code 0

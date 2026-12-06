@@ -1,0 +1,146 @@
+{
+  "experiments": {
+    "eurosat_clip": {
+      "slice": "test",
+      "results": {
+        "clip_zero_shot_aps": {
+          "top1_accuracy": 65.46107183735225,
+          "alpha_0_1_coverage": 0.897608410557746,
+          "alpha_0_1_coverage_error": 0.0054692626465364606,
+          "alpha_0_1_size": 4.127213456848961,
+          "alpha_0_1_ccv": 20.584168609109206,
+          "alpha_0_05_coverage": 0.9485207476442039,
+          "alpha_0_05_coverage_error": 0.0046157006774436345,
+          "alpha_0_05_size": 4.869351512877298,
+          "alpha_0_05_ccv": 14.992604700738545
+        },
+        "clip_zero_shot_lac": {
+          "top1_accuracy": 65.46107183735225,
+          "alpha_0_1_coverage": 0.900764278134407,
+          "alpha_0_1_coverage_error": 0.00556689915927217,
+          "alpha_0_1_size": 3.39886511448315,
+          "alpha_0_1_ccv": 37.682044001390594,
+          "alpha_0_05_coverage": 0.9507883725676924,
+          "alpha_0_05_coverage_error": 0.005098799030382251,
+          "alpha_0_05_size": 3.9982701748764713,
+          "alpha_0_05_ccv": 19.44746176097984
+        },
+        "clip_zero_shot_raps": {
+          "top1_accuracy": 65.46107183735225,
+          "alpha_0_1_coverage": 0.8978057586494879,
+          "alpha_0_1_coverage_error": 0.005503672457095243,
+          "alpha_0_1_size": 4.106454533387039,
+          "alpha_0_1_ccv": 19.643637787534153,
+          "alpha_0_05_coverage": 0.9487181443047827,
+          "alpha_0_05_coverage_error": 0.004635013548949196,
+          "alpha_0_05_size": 4.818217256989114,
+          "alpha_0_05_ccv": 14.06778892688773
+        },
+        "conf_ot_aps": {
+          "top1_accuracy": 100.0,
+          "alpha_0_1_coverage": 0.8975845216239324,
+          "alpha_0_1_coverage_error": 0.005981528612555154,
+          "alpha_0_1_size": 2.979045116756489,
+          "alpha_0_1_ccv": 24.921577553080326,
+          "alpha_0_05_coverage": 0.949606205121771,
+          "alpha_0_05_coverage_error": 0.005232419355402451,
+          "alpha_0_05_size": 4.028358819660037,
+          "alpha_0_05_ccv": 17.02560283095566
+        },
+        "conf_ot_lac": {
+          "top1_accuracy": 100.0,
+          "alpha_0_1_coverage": 0.900640626925046,
+          "alpha_0_1_coverage_error": 0.004806431332025579,
+          "alpha_0_1_size": 1.1103548955789633,
+          "alpha_0_1_ccv": 18.63988412332572,
+          "alpha_0_05_coverage": 0.9510355894480625,
+          "alpha_0_05_coverage_error": 0.0038481508928437324,
+          "alpha_0_05_size": 1.264200560042538,
+          "alpha_0_05_ccv": 10.016561113927368
+        },
+        "conf_ot_raps": {
+          "top1_accuracy": 100.0,
+          "alpha_0_1_coverage": 0.8975845216239324,
+          "alpha_0_1_coverage_error": 0.005981528612555154,
+          "alpha_0_1_size": 2.9472899043284,
+          "alpha_0_1_ccv": 24.921577553080326,
+          "alpha_0_05_coverage": 0.949606205121771,
+          "alpha_0_05_coverage_error": 0.005232419355402451,
+          "alpha_0_05_size": 3.9642560467482966,
+          "alpha_0_05_ccv": 17.02560283095566
+        }
+      }
+    },
+    "eurosat_clip_vit_b32": {
+      "slice": "test",
+      "results": {
+        "clip_zero_shot_aps": {
+          "top1_accuracy": 61.088064402586916,
+          "alpha_0_1_coverage": 0.8964688562470137,
+          "alpha_0_1_coverage_error": 0.005208377881371179,
+          "alpha_0_1_size": 3.9998562321090483,
+          "alpha_0_1_ccv": 42.99481040083039,
+          "alpha_0_05_coverage": 0.9475933234516247,
+          "alpha_0_05_coverage_error": 0.004454000793473173,
+          "alpha_0_05_size": 4.92478402681457,
+          "alpha_0_05_ccv": 22.43723198364234
+        },
+        "clip_zero_shot_lac": {
+          "top1_accuracy": 61.088064402586916,
+          "alpha_0_1_coverage": 0.901425778760569,
+          "alpha_0_1_coverage_error": 0.006278804046097308,
+          "alpha_0_1_size": 2.666543205206318,
+          "alpha_0_1_ccv": 83.0254568560869,
+          "alpha_0_05_coverage": 0.9503059385800631,
+          "alpha_0_05_coverage_error": 0.0055490428394129095,
+          "alpha_0_05_size": 3.401823344461286,
+          "alpha_0_05_ccv": 61.914635878938704
+        },
+        "clip_zero_shot_raps": {
+          "top1_accuracy": 61.088064402586916,
+          "alpha_0_1_coverage": 0.8966909200591562,
+          "alpha_0_1_coverage_error": 0.005390969659311462,
+          "alpha_0_1_size": 3.9682647053951863,
+          "alpha_0_1_ccv": 44.324140225797876,
+          "alpha_0_05_coverage": 0.9476179418182946,
+          "alpha_0_05_coverage_error": 0.004774696014202789,
+          "alpha_0_05_size": 4.851663226722353,
+          "alpha_0_05_ccv": 24.669089355878178
+        },
+        "conf_ot_aps": {
+          "top1_accuracy": 100.0,
+          "alpha_0_1_coverage": 0.896467712808634,
+          "alpha_0_1_coverage_error": 0.005874776207670707,
+          "alpha_0_1_size": 2.2919233485679715,
+          "alpha_0_1_ccv": 19.268938495652595,
+          "alpha_0_05_coverage": 0.9466801458520326,
+          "alpha_0_05_coverage_error": 0.004668674181157334,
+          "alpha_0_05_size": 3.2390955722607893,
+          "alpha_0_05_ccv": 14.397082524198382
+        },
+        "conf_ot_lac": {
+          "top1_accuracy": 100.0,
+          "alpha_0_1_coverage": 0.9014503969950715,
+          "alpha_0_1_coverage_error": 0.00714765650165754,
+          "alpha_0_1_size": 1.298954876866371,
+          "alpha_0_1_ccv": 18.99499452573608,
+          "alpha_0_05_coverage": 0.950552839744628,
+          "alpha_0_05_coverage_error": 0.0039879503192922165,
+          "alpha_0_05_size": 1.521383098274177,
+          "alpha_0_05_ccv": 10.637607427277455
+        },
+        "conf_ot_raps": {
+          "top1_accuracy": 100.0,
+          "alpha_0_1_coverage": 0.896467712808634,
+          "alpha_0_1_coverage_error": 0.005874776207670707,
+          "alpha_0_1_size": 2.275498485983968,
+          "alpha_0_1_ccv": 19.268938495652595,
+          "alpha_0_05_coverage": 0.9466801458520326,
+          "alpha_0_05_coverage_error": 0.004668674181157334,
+          "alpha_0_05_size": 3.202916762734028,
+          "alpha_0_05_ccv": 14.397082524198382
+        }
+      }
+    }
+  }
+}

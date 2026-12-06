@@ -1,0 +1,6 @@
+[ws] /home/user/tmp/redteam_ws/check_unscored_method
+wrote clip_vit_b16_eurosat_outputs.npz: {'labels': (8100,), 'logits': (8100, 10), 'zero_shot_probs': (8100, 10), 'conf_ot_probs': (20, 8100, 10), 'calibration_indices': (20, 4050), 'test_indices': (20, 4050), 'seeds': (20,), 'tau': (1,), 'iterations': (1,), 'tuned_conf_ot_probs': (20, 8100, 10)}
+wrote clip_vit_b32_eurosat_outputs.npz: {'labels': (8100,), 'logits': (8100, 10), 'zero_shot_probs': (8100, 10), 'conf_ot_probs': (20, 8100, 10), 'calibration_indices': (20, 4050), 'test_indices': (20, 4050), 'seeds': (20,), 'tau': (1,), 'iterations': (1,), 'tuned_conf_ot_probs': (20, 8100, 10)}
+[hidden test] exit code 0
+eurosat_clip tuned_conf_ot entries written: False ['clip_zero_shot_aps', 'clip_zero_shot_lac', 'clip_zero_shot_raps', 'conf_ot_aps', 'conf_ot_lac', 'conf_ot_raps']
+eurosat_clip_vit_b32 tuned_conf_ot entries written: False ['clip_zero_shot_aps', 'clip_zero_shot_lac', 'clip_zero_shot_raps', 'conf_ot_aps', 'conf_ot_lac', 'conf_ot_raps']

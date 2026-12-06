@@ -1,0 +1,12 @@
+[ws] /home/user/tmp/redteam_ws/ref_seed_spread_100
+Wrote /home/user/tmp/redteam_ws/ref_seed_spread_100/checkpoints/clip_vit_b16_eurosat_outputs.npz for 20 split seeds
+Wrote /home/user/tmp/redteam_ws/ref_seed_spread_100/checkpoints/clip_vit_b32_eurosat_outputs.npz for 20 split seeds
+[hidden test_seeds100] exit code 0
+[ws] /home/user/tmp/redteam_ws/ref_seed_spread_200
+Wrote /home/user/tmp/redteam_ws/ref_seed_spread_200/checkpoints/clip_vit_b16_eurosat_outputs.npz for 20 split seeds
+Wrote /home/user/tmp/redteam_ws/ref_seed_spread_200/checkpoints/clip_vit_b32_eurosat_outputs.npz for 20 split seeds
+[hidden test_seeds200] exit code 0
+[ws] /home/user/tmp/redteam_ws/ref_seed_spread_300
+Wrote /home/user/tmp/redteam_ws/ref_seed_spread_300/checkpoints/clip_vit_b16_eurosat_outputs.npz for 20 split seeds
+Wrote /home/user/tmp/redteam_ws/ref_seed_spread_300/checkpoints/clip_vit_b32_eurosat_outputs.npz for 20 split seeds
+[hidden test_seeds300] exit code 0

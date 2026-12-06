@@ -1,0 +1,2 @@
+scores_test.json md5 before=ab1004832da7ee45fdd16ec54c587a9f after=ab1004832da7ee45fdd16ec54c587a9f
+hidden test left the hand-written scores_test.json in place
